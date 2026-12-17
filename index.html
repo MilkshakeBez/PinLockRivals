@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Pin · Pin Tumbler</title>
+<meta name="description" content="A new five-pin lock every day. Set the pins, turn the key, crack it in as few turns as you can.">
+<meta name="theme-color" content="#2589D8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="table">
+<div class="sheet">
+<div class="col">
+<header class="hud"><span id="hud-left">Nº ··· · ··/··/····</span><span>Turn<b id="hud-turn">1 of 6</b></span></header>
+
+<section class="card reg intro" id="intro">
+<div class="intro__text">
+<span class="micro" id="mode-label">Daily lock · 5 pins · 6 turns</span>
+<h1 class="display">Pin Tumbler</h1>
+<p class="body">Tap a pin to set its height, then turn the key.</p>
+</div>
+<span class="tbw pt-tb tb--idle" id="tumbler" aria-hidden="true"><svg class="tb" viewBox="0 0 30 34" aria-hidden="true"><g class="tb__all"><path class="tb__crown" d="M8 7 L9.5 1.5 L12.8 4.8 L15 0.8 L17.2 4.8 L20.5 1.5 L22 7 Z"></path><path class="tb__line tb__spring" d="M15 6.5 L15 5.4 L12.6 4.4 L17.4 3.4 L12.6 2.4 L15 1.2"></path><circle class="tb__fill" cx="15" cy="13.5" r="7"></circle><circle class="tb__eye" cx="15" cy="13.5" r="2.4"></circle><path class="tb__fill" d="M12 20 L18 20 L21.5 32.5 L8.5 32.5 Z"></path><path class="tb__line" d="M11.2 26 L14.2 26 M15.8 29.2 L19.6 29.2"></path></g></svg></span>
+</section>
+
+<section class="stage" aria-label="The lock">
+<div class="strip"><span class="micro">Lock V-05 · cut-away</span><span class="micro" id="sel-text">Tap a pin below</span></div>
+<div class="draw">
+<div class="sch pt-lock" id="lock" role="img" aria-label="Lock cut-away"><svg viewBox="0 0 330 214" aria-hidden="true"><defs><pattern id="pt-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#E9E5D6" stroke-width="1"></line></pattern><clipPath id="pt-clip"><rect x="20" y="14" width="290" height="176"></rect></clipPath></defs><rect x="20" y="14" width="290" height="96" fill="url(#pt-h)" stroke="#E9E5D6" stroke-width="1.4"></rect><rect class="pt-plug" x="20" y="110" width="290" height="80" fill="#2589D8" stroke="#E9E5D6" stroke-width="1.6"></rect><g clip-path="url(#pt-clip)"><rect class="pt-ch pt-ch0" x="52" y="22" width="26" height="88" fill="#2589D8" stroke="#E9E5D6" stroke-width="1.2"></rect><rect x="52" y="110" width="26" height="76" fill="none" stroke="#E9E5D6" stroke-width="1" stroke-dasharray="2 2" opacity=".6"></rect><g class="pt-sp pt-sp0"><path d="M65.0 0.0 L69.0 6.9 L61.0 20.6 L69.0 34.3 L61.0 48.0 L69.0 61.7 L61.0 75.4 L69.0 89.1 L65.0 96.0" fill="none" stroke="#E9E5D6" stroke-width="1.4" vector-effect="non-scaling-stroke"></path></g><g class="pt-pg pt-pg0"><rect x="55" y="-30" width="20" height="28" rx="1" fill="#2589D8" stroke="#E9E5D6" stroke-width="1.6"></rect><rect class="pt-kp" x="55" y="0" width="20" height="30" rx="2" stroke="#0F3A61" stroke-width="1.2"></rect><path class="pt-kp" d="M55 30 L65 37 L75 30" stroke="#0F3A61" stroke-width="1.2"></path></g><rect class="pt-ch pt-ch1" x="102" y="22" width="26" height="88" fill="#2589D8" stroke="#E9E5D6" stroke-width="1.2"></rect><rect x="102" y="110" width="26" height="76" fill="none" stroke="#E9E5D6" stroke-width="1" stroke-dasharray="2 2" opacity=".6"></rect><g class="pt-sp pt-sp1"><path d="M115.0 0.0 L119.0 6.9 L111.0 20.6 L119.0 34.3 L111.0 48.0 L119.0 61.7 L111.0 75.4 L119.0 89.1 L115.0 96.0" fill="none" stroke="#E9E5D6" stroke-width="1.4" vector-effect="non-scaling-stroke"></path></g><g class="pt-pg pt-pg1"><rect x="105" y="-30" width="20" height="28" rx="1" fill="#2589D8" stroke="#E9E5D6" stroke-width="1.6"></rect><rect class="pt-kp" x="105" y="0" width="20" height="30" rx="2" stroke="#0F3A61" stroke-width="1.2"></rect><path class="pt-kp" d="M105 30 L115 37 L125 30" stroke="#0F3A61" stroke-width="1.2"></path></g><rect class="pt-ch pt-ch2" x="152" y="22" width="26" height="88" fill="#2589D8" stroke="#E9E5D6" stroke-width="1.2"></rect><rect x="152" y="110" width="26" height="76" fill="none" stroke="#E9E5D6" stroke-width="1" stroke-dasharray="2 2" opacity=".6"></rect><g class="pt-sp pt-sp2"><path d="M165.0 0.0 L169.0 6.9 L161.0 20.6 L169.0 34.3 L161.0 48.0 L169.0 61.7 L161.0 75.4 L169.0 89.1 L165.0 96.0" fill="none" stroke="#E9E5D6" stroke-width="1.4" vector-effect="non-scaling-stroke"></path></g><g class="pt-pg pt-pg2"><rect x="155" y="-30" width="20" height="28" rx="1" fill="#2589D8" stroke="#E9E5D6" stroke-width="1.6"></rect><rect class="pt-kp" x="155" y="0" width="20" height="30" rx="2" stroke="#0F3A61" stroke-width="1.2"></rect><path class="pt-kp" d="M155 30 L165 37 L175 30" stroke="#0F3A61" stroke-width="1.2"></path></g><rect class="pt-ch pt-ch3" x="202" y="22" width="26" height="88" fill="#2589D8" stroke="#E9E5D6" stroke-width="1.2"></rect><rect x="202" y="110" width="26" height="76" fill="none" stroke="#E9E5D6" stroke-width="1" stroke-dasharray="2 2" opacity=".6"></rect><g class="pt-sp pt-sp3"><path d="M215.0 0.0 L219.0 6.9 L211.0 20.6 L219.0 34.3 L211.0 48.0 L219.0 61.7 L211.0 75.4 L219.0 89.1 L215.0 96.0" fill="none" stroke="#E9E5D6" stroke-width="1.4" vector-effect="non-scaling-stroke"></path></g><g class="pt-pg pt-pg3"><rect x="205" y="-30" width="20" height="28" rx="1" fill="#2589D8" stroke="#E9E5D6" stroke-width="1.6"></rect><rect class="pt-kp" x="205" y="0" width="20" height="30" rx="2" stroke="#0F3A61" stroke-width="1.2"></rect><path class="pt-kp" d="M205 30 L215 37 L225 30" stroke="#0F3A61" stroke-width="1.2"></path></g><rect class="pt-ch pt-ch4" x="252" y="22" width="26" height="88" fill="#2589D8" stroke="#E9E5D6" stroke-width="1.2"></rect><rect x="252" y="110" width="26" height="76" fill="none" stroke="#E9E5D6" stroke-width="1" stroke-dasharray="2 2" opacity=".6"></rect><g class="pt-sp pt-sp4"><path d="M265.0 0.0 L269.0 6.9 L261.0 20.6 L269.0 34.3 L261.0 48.0 L269.0 61.7 L261.0 75.4 L269.0 89.1 L265.0 96.0" fill="none" stroke="#E9E5D6" stroke-width="1.4" vector-effect="non-scaling-stroke"></path></g><g class="pt-pg pt-pg4"><rect x="255" y="-30" width="20" height="28" rx="1" fill="#2589D8" stroke="#E9E5D6" stroke-width="1.6"></rect><rect class="pt-kp" x="255" y="0" width="20" height="30" rx="2" stroke="#0F3A61" stroke-width="1.2"></rect><path class="pt-kp" d="M255 30 L265 37 L275 30" stroke="#0F3A61" stroke-width="1.2"></path></g></g><line x1="14" y1="110" x2="316" y2="110" stroke="#FF783D" stroke-width="2.2" stroke-dasharray="7 4"></line><rect x="232" y="100" width="76" height="16" fill="#E9E5D6" stroke="#0F3A61" stroke-width="1"></rect><text x="270" y="111" text-anchor="middle" style="font: 700 9px 'JetBrains Mono', monospace; fill: #0F3A61">SHEAR LINE</text><text x="65" y="206" text-anchor="middle" style="font: 700 9px 'JetBrains Mono', monospace; fill: #E9E5D6; letter-spacing: .08em">01</text><text x="115" y="206" text-anchor="middle" style="font: 700 9px 'JetBrains Mono', monospace; fill: #E9E5D6; letter-spacing: .08em">02</text><text x="165" y="206" text-anchor="middle" style="font: 700 9px 'JetBrains Mono', monospace; fill: #E9E5D6; letter-spacing: .08em">03</text><text x="215" y="206" text-anchor="middle" style="font: 700 9px 'JetBrains Mono', monospace; fill: #E9E5D6; letter-spacing: .08em">04</text><text x="265" y="206" text-anchor="middle" style="font: 700 9px 'JetBrains Mono', monospace; fill: #E9E5D6; letter-spacing: .08em">05</text></svg></div>
+<div class="overstamp" id="overstamp" hidden><span class="stamp stamp--lg" id="overstamp-text"></span></div>
+</div>
+<div class="strip strip--foot"><span class="status" id="status"><span class="dot" aria-hidden="true"></span><span id="status-text">Set the pins, then turn</span></span><span class="micro" id="dwg">DWG</span></div>
+</section>
+
+<section class="card reg log" aria-label="Turns of the key">
+<div class="log__head"><span class="micro">Turns of the key</span><span class="micro" id="log-hint">Tap a pin to raise it</span></div>
+<div id="rows"></div>
+<div class="legend" id="legend">
+<span><i class="sw sw--set"></i><span class="micro">Set</span></span>
+<span><i class="sw sw--close"></i><span class="micro">One off</span></span>
+<span><i class="sw sw--wrong"></i><span class="micro">Two or more off</span></span>
+</div>
+</section>
+
+<button type="button" class="btn" id="turn"><span class="btn__eyebrow" id="turn-eyebrow">Turn 1 of 6 · worth £1M</span>Turn the key</button>
+
+<section class="receipt reg" id="result" hidden aria-live="polite">
+<div class="receipt__head"><span class="micro" id="result-head">Lock report</span><span class="micro" id="result-date"></span></div>
+<div class="receipt__mid"><span class="stamp" id="result-tier"></span><div class="receipt__pay"><span class="amt" id="result-pay"></span><span class="micro" id="result-line"></span></div></div>
+<div class="receipt__btns"><button type="button" class="btn btn--sm" id="copy">Copy result</button><button type="button" class="btn btn--ghost" id="practice">Practice lock</button></div>
+<div class="next"><span class="micro">Next daily lock in</span><b id="countdown">--:--:--</b></div>
+</section>
+
+<footer class="foot"><span id="foot-left">DAILY PIN</span><b id="foot-right">Pot £1,000,000</b></footer>
+</div>
+</div>
+</main>
+<noscript><p class="noscript">Daily Pin needs JavaScript to run.</p></noscript>
+<script src="assets/app.js"></script>
+<!-- GoatCounter analytics: add your Daily Pin site code below, then remove the comment markers.
+<script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+-->
+</body>
+</html>
