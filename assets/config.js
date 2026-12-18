@@ -5,6 +5,6 @@
    publishable (or anon) key here. See README, "Turning on crews". Both are safe to publish:
    the rules in supabase/setup.sql are what protect the data. */
 window.DAILYPIN_SUPABASE = {
-  url: '',   // e.g. 'https://abcdefghijkl.supabase.co'
-  key: ''    // e.g. 'sb_publishable_...' or the long 'eyJ...' anon key
+  url: 'https://foxapmjwnfvzjznocagh.supabase.co',   // Daily Pin's own project (Heist Gaming organisation)
+  key: 'sb_publishable_lmXsr3nz02u0wmwALrkGcg_sNLByFF7'
 };
