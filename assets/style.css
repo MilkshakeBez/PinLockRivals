@@ -312,4 +312,5 @@ a.btn { text-decoration: none; }
 .nextjob__big { font-size: var(--nj-big, 24px); line-height: .94em; }
 .nextjob__sub { font-size: var(--nj-sub, 14px); line-height: 1.25em; }
 .nextjob__go { width: calc(var(--nj-big, 24px) * 1.07); min-width: 0; }
+.nextjob.is-oneline .nextjob__name br { display: none; } /* wide enough: DAILY HEIST on one line */
 

@@ -5,7 +5,7 @@
    page layout, so it gives the same answer whenever it runs, and re-runs when the card changes size or fonts load. */
 (function () {
   "use strict";
-  var P = "nextjob__", ARROW = 1.07, MAX = 28, MIN = 16;
+  var P = "nextjob__", ARROW = 1.07, MAX = 28, MIN = 16, ONE_LINE_MIN = 26; // the game name goes on one line when it fits at 26px or more
   var ctx = document.createElement("canvas").getContext("2d");
   function style(el) {
     var cs = getComputedStyle(el), fs = parseFloat(cs.fontSize) || 16;
@@ -17,11 +17,12 @@
     var t = st.upper ? text.toUpperCase() : text;
     return ctx.measureText(t).width + st.ls * size * t.length;
   }
-  function biggest(card) {
+  // the biggest size at which everything fits, with the game name as the given lines (0 if nothing fits)
+  function biggest(card, N, floor) {
     var W = card.offsetWidth; if (!W) return 0;
     var left = card.querySelector("." + P + "left ." + P + "big"), name = card.querySelector("." + P + "name"), sub = card.querySelector("." + P + "sub");
-    var sl = style(left), sn = style(name), ss = style(sub), L = lines(left), N = lines(name), S = sub.textContent.trim();
-    for (var s = MAX; s >= MIN; s -= 0.5) {
+    var sl = style(left), sn = style(name), ss = style(sub), L = lines(left), S = sub.textContent.trim();
+    for (var s = MAX; s >= floor; s -= 0.5) {
       var lh = 0.94 * s, sub_s = Math.max(12, Math.round(s * 0.57)), ok = true;
       // left: lines centred on the card (52px); seam edge runs from 101px at the top to 73px at the bottom, keep 3px clear
       for (var i = 0; i < L.length && ok; i++) {
@@ -35,10 +36,14 @@
       if (ok && lh * N.length + 6 + 1.25 * sub_s > 104 - 8) ok = false;
       if (ok) return s;
     }
-    return MIN;
+    return 0;
   }
   function fit(card) {
-    var s = biggest(card); if (!s) return;
+    if (!card.offsetWidth) return;
+    var name = card.querySelector("." + P + "name"), stacked = lines(name), one = [stacked.join(" ")];
+    var s = biggest(card, one, ONE_LINE_MIN), oneLine = s > 0;
+    if (!oneLine) s = biggest(card, stacked, MIN) || MIN;
+    card.classList.toggle("is-oneline", oneLine);
     card.style.setProperty("--nj-big", s + "px");
     card.style.setProperty("--nj-sub", Math.max(12, Math.round(s * 0.57)) + "px");
   }
