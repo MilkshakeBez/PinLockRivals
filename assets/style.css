@@ -284,3 +284,7 @@ button { font: inherit; }
 .haul b { font: 700 26px/1 var(--f-mono); }
 .next .micro, #report > .next .micro { color: var(--ink); }
 #report > .next { padding: 10px 12px; background: var(--oat); box-shadow: 0 0 0 1.5px var(--ink); }
+
+/* Link to Daily Heist, our other game, at the bottom of the crew report */
+a.btn { text-decoration: none; }
+.xpromo { margin-top: 4px; }
