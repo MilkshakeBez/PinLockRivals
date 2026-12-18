@@ -1,4 +1,4 @@
-/* Daily Pin: crew service.
+/* Daily Lock Pin: crew service.
    One small interface, two back ends:
    - Supabase, when assets/config.js holds your project URL and key: friends on different phones.
    - Local, otherwise: crews live in this browser's storage and sync between tabs (for testing).
@@ -70,7 +70,7 @@
     // live: refetch on any change in this crew, plus every 15s as a safety net (someone leaving isn't always announced)
     function live(table, code, load) {
       var stopped = false;
-      function run() { if (!stopped) load().catch(function (e) { console.warn('Daily Pin:', e.message || e); }); }
+      function run() { if (!stopped) load().catch(function (e) { console.warn('Daily Lock Pin:', e.message || e); }); }
       var ch = sb.channel(table + ':' + code + ':' + Math.random().toString(36).slice(2))
         .on('postgres_changes', { event: '*', schema: 'public', table: table, filter: 'code=eq.' + code }, run)
         .subscribe();
@@ -141,7 +141,7 @@
       var f = SupabaseService(cfg);
       var timeout = new Promise(function (_, no) { setTimeout(function () { no(new Error('timed out')); }, 8000); });
       return Promise.race([f.init(), timeout]).then(function (id) { return { svc: f, uid: id }; }, function (err) {
-        console.warn('Daily Pin: online crews unavailable, playing locally.', err);
+        console.warn('Daily Lock Pin: online crews unavailable, playing locally.', err);
         var l = LocalService(); return l.init(uid).then(function (id) { return { svc: l, uid: id, offline: true }; });
       });
     }

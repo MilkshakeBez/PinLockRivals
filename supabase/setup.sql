@@ -1,4 +1,4 @@
--- Daily Pin: online crews on Supabase.
+-- Daily Lock Pin: online crews on Supabase.
 -- Paste all of this into Supabase → SQL Editor → New query, and click Run. Safe to run again.
 --
 -- What it sets up:
