@@ -1,0 +1,102 @@
+-- Daily Pin: online crews on Supabase.
+-- Paste all of this into Supabase → SQL Editor → New query, and click Run. Safe to run again.
+--
+-- What it sets up:
+--   crew_members  one row per player in a crew (3 at most)
+--   crew_days     one row per player per day: turn, pins set, status, tier, feedback (never the pin heights)
+-- Rules (row level security):
+--   - players only ever write their own rows
+--   - you can only see a crew you are in
+--   - anyone can ask how many players a crew has (to join it), but not who they are
+
+-- ---------- tables ----------
+create table if not exists public.crew_members (
+  code       text        not null check (code ~ '^CREW-[2-9A-HJKMNP-Z]{4}$'),
+  uid        uuid        not null default auth.uid(),
+  name       text        not null check (char_length(name) between 1 and 16),
+  joined_at  timestamptz not null default now(),
+  primary key (code, uid)
+);
+
+create table if not exists public.crew_days (
+  code    text    not null check (code ~ '^CREW-[2-9A-HJKMNP-Z]{4}$'),
+  day     text    not null check (day ~ '^\d{4}-\d{2}-\d{2}$'),
+  uid     uuid    not null default auth.uid(),
+  name    text    not null check (char_length(name) between 1 and 16),
+  turn    int     not null default 0 check (turn between 0 and 6),
+  "set"   int     not null default 0 check ("set" between 0 and 5),
+  status  text    not null default 'play' check (status in ('play', 'won', 'lost')),
+  tier    text             check (tier in ('kingpin', 'elite', 'specialist', 'rookie')),
+  f       jsonb   not null default '[]'::jsonb check (jsonb_typeof(f) = 'array' and jsonb_array_length(f) <= 6),
+  updated_at timestamptz not null default now(),
+  primary key (code, day, uid)
+);
+
+-- ---------- helpers (run with owner rights so the rules below don't loop) ----------
+create or replace function public.is_crew_member(c text)
+returns boolean language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.crew_members where code = c and uid = auth.uid());
+$$;
+
+create or replace function public.crew_size(c text)
+returns int language sql stable security definer set search_path = public as $$
+  select count(*)::int from public.crew_members where code = c;
+$$;
+
+-- a crew never goes over 3, even if two people join at the same moment
+create or replace function public.crew_limit()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  perform pg_advisory_xact_lock(hashtext(new.code));
+  if (select count(*) from public.crew_members where code = new.code and uid <> new.uid) >= 3 then
+    raise exception 'crew full' using errcode = 'P0001';
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists crew_limit on public.crew_members;
+create trigger crew_limit before insert on public.crew_members
+  for each row execute function public.crew_limit();
+
+revoke all on function public.is_crew_member(text), public.crew_size(text), public.crew_limit() from public, anon;
+grant execute on function public.is_crew_member(text), public.crew_size(text) to authenticated;
+
+-- ---------- rules ----------
+alter table public.crew_members enable row level security;
+alter table public.crew_days    enable row level security;
+
+drop policy if exists "see my crews"       on public.crew_members;
+drop policy if exists "add myself"         on public.crew_members;
+drop policy if exists "rename myself"      on public.crew_members;
+drop policy if exists "leave"              on public.crew_members;
+drop policy if exists "see my crew's days" on public.crew_days;
+drop policy if exists "post my progress"   on public.crew_days;
+drop policy if exists "update my progress" on public.crew_days;
+
+create policy "see my crews"  on public.crew_members for select to authenticated using (uid = auth.uid() or public.is_crew_member(code));
+create policy "add myself"    on public.crew_members for insert to authenticated with check (uid = auth.uid());
+create policy "rename myself" on public.crew_members for update to authenticated using (uid = auth.uid()) with check (uid = auth.uid());
+create policy "leave"         on public.crew_members for delete to authenticated using (uid = auth.uid());
+
+create policy "see my crew's days" on public.crew_days for select to authenticated using (uid = auth.uid() or public.is_crew_member(code));
+create policy "post my progress"   on public.crew_days for insert to authenticated
+  with check (uid = auth.uid() and public.is_crew_member(code));
+create policy "update my progress" on public.crew_days for update to authenticated
+  using (uid = auth.uid()) with check (uid = auth.uid() and public.is_crew_member(code));
+
+revoke all on public.crew_members, public.crew_days from anon;
+grant select, insert, update, delete on public.crew_members to authenticated;
+grant select, insert, update         on public.crew_days    to authenticated;
+
+-- ---------- live updates ----------
+do $$
+begin
+  if exists (select 1 from pg_publication where pubname = 'supabase_realtime') then
+    if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and tablename = 'crew_members') then
+      alter publication supabase_realtime add table public.crew_members;
+    end if;
+    if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and tablename = 'crew_days') then
+      alter publication supabase_realtime add table public.crew_days;
+    end if;
+  end if;
+end $$;
