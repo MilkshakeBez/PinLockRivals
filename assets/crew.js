@@ -1,10 +1,10 @@
 /* Daily Pin: crew service.
    One small interface, two back ends:
-   - Firebase Realtime Database, when assets/config.js holds a config: friends on different phones.
+   - Supabase, when assets/config.js holds your project URL and key: friends on different phones.
    - Local, otherwise: crews live in this browser's storage and sync between tabs (for testing).
-   Data shape (the same in both):
-     crews/{CODE}/members/{uid}        = { name, joinedAt }
-     crews/{CODE}/days/{YYYY-MM-DD}/{uid} = { name, turn, set, status, tier, f }   (f = feedback per turn, never heights)
+   What the game sees (the same from both):
+     members of a crew:        { uid: { name, joinedAt } }
+     a crew's progress today:  { uid: { name, turn, set, status, tier, f } }   (f = feedback per turn, never heights)
 */
 (function () {
   'use strict';
@@ -60,53 +60,87 @@
     };
   }
 
-  // ---------- Firebase back end ----------
-  function FirebaseService(config) {
-    var V = '10.12.2', base = 'https://www.gstatic.com/firebasejs/' + V + '/';
-    var fb = {};
-    function ref(path) { return fb.db.ref(fb.database, path); }
+  // ---------- Supabase back end ----------
+  // Tables, rules and live updates come from supabase/setup.sql.
+  function SupabaseService(config) {
+    var sb = null, me = null;
+    var player = new URLSearchParams(location.search).get('player');
+    function clip(name) { return String(name || 'Player').slice(0, 16) || 'Player'; }
+    function fail(res) { if (res.error) throw res.error; return res.data; }
+    // live: refetch on any change in this crew, plus every 15s as a safety net (someone leaving isn't always announced)
+    function live(table, code, load) {
+      var stopped = false;
+      function run() { if (!stopped) load().catch(function (e) { console.warn('Daily Pin:', e.message || e); }); }
+      var ch = sb.channel(table + ':' + code + ':' + Math.random().toString(36).slice(2))
+        .on('postgres_changes', { event: '*', schema: 'public', table: table, filter: 'code=eq.' + code }, run)
+        .subscribe();
+      var timer = setInterval(run, 15000);
+      run();
+      return function () { stopped = true; clearInterval(timer); sb.removeChannel(ch); };
+    }
+    function upsertMe(code, name) {
+      return sb.from('crew_members').upsert({ code: code, uid: me, name: clip(name) }, { onConflict: 'code,uid' }).then(fail);
+    }
     return {
       mode: 'online',
       init: function () {
-        return Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-database.js')])
-          .then(function (m) {
-            var app = m[0].initializeApp(config);
-            fb.db = m[2]; fb.database = m[2].getDatabase(app);
-            var auth = m[1].getAuth(app);
-            return m[1].signInAnonymously(auth).then(function (cred) { return cred.user.uid; });
+        return import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(function (m) {
+          sb = m.createClient(config.url, config.key, {
+            auth: { persistSession: true, autoRefreshToken: true, storageKey: 'dailypin:auth' + (player ? ':' + player : '') }
           });
+          return sb.auth.getSession();
+        }).then(function (r) {
+          if (r.data && r.data.session) return r.data.session.user;
+          return sb.auth.signInAnonymously().then(function (r2) { return fail(r2).user; });
+        }).then(function (user) { me = user.id; return me; });
       },
-      ensureOwn: function (code, uid, name) {
-        return fb.db.runTransaction(ref('crews/' + code + '/members/' + uid), function (cur) {
-          return { name: name, joinedAt: (cur && cur.joinedAt) || Date.now() };
-        });
-      },
+      ensureOwn: function (code, uid, name) { return upsertMe(code, name); },
       join: function (code, uid, name) {
-        var membersRef = ref('crews/' + code + '/members');
-        return fb.db.get(membersRef).then(function (snap) {
-          if (!snap.exists()) return { ok: false, reason: 'No crew with that code' };
-          var m = snap.val() || {};
-          if (!m[uid] && Object.keys(m).length >= MAX) return { ok: false, reason: 'That crew is full' };
-          // each player only ever writes their own entry (the database rules enforce this)
-          return fb.db.set(ref('crews/' + code + '/members/' + uid), { name: name, joinedAt: (m[uid] && m[uid].joinedAt) || Date.now() })
-            .then(function () { return { ok: true }; });
+        return sb.rpc('crew_size', { c: code }).then(fail).then(function (size) {
+          if (!size) return { ok: false, reason: 'No crew with that code' };
+          return upsertMe(code, name).then(function () { return { ok: true }; }, function (e) {
+            if (/crew full/i.test(e.message || '')) return { ok: false, reason: 'That crew is full' };
+            throw e;
+          });
         });
       },
-      leave: function (code, uid) { return fb.db.remove(ref('crews/' + code + '/members/' + uid)); },
-      rename: function (code, uid, name) { return fb.db.update(ref('crews/' + code + '/members/' + uid), { name: name }); },
-      watchMembers: function (code, cb) { return fb.db.onValue(ref('crews/' + code + '/members'), function (s) { cb(s.val() || {}); }); },
-      watchDay: function (code, day, cb) { return fb.db.onValue(ref('crews/' + code + '/days/' + day), function (s) { cb(s.val() || {}); }); },
-      publish: function (code, day, uid, progress) { return fb.db.set(ref('crews/' + code + '/days/' + day + '/' + uid), progress); }
+      leave: function (code) { return sb.from('crew_members').delete().eq('code', code).eq('uid', me).then(fail); },
+      rename: function (code, uid, name) { return sb.from('crew_members').update({ name: clip(name) }).eq('code', code).eq('uid', me).then(fail); },
+      watchMembers: function (code, cb) {
+        return live('crew_members', code, function () {
+          return sb.from('crew_members').select('uid,name,joined_at').eq('code', code).then(fail).then(function (rows) {
+            var out = {};
+            rows.forEach(function (r) { out[r.uid] = { name: r.name, joinedAt: Date.parse(r.joined_at) }; });
+            cb(out);
+          });
+        });
+      },
+      watchDay: function (code, day, cb) {
+        return live('crew_days', code, function () {
+          return sb.from('crew_days').select('uid,name,turn,set,status,tier,f').eq('code', code).eq('day', day).then(fail).then(function (rows) {
+            var out = {};
+            rows.forEach(function (r) { out[r.uid] = { name: r.name, turn: r.turn, set: r.set, status: r.status, tier: r.tier, f: r.f || [] }; });
+            cb(out);
+          });
+        });
+      },
+      publish: function (code, day, uid, p) {
+        return sb.from('crew_days').upsert({
+          code: code, day: day, uid: me, name: clip(p.name), turn: p.turn || 0, set: p.set || 0,
+          status: p.status || 'play', tier: p.tier || null, f: p.f || [], updated_at: new Date().toISOString()
+        }, { onConflict: 'code,day,uid' }).then(fail);
+      }
     };
   }
 
-  // pick a back end; if Firebase fails to start, fall back to local so the game still plays
+  // pick a back end; if Supabase can't start (offline, wrong key, 8s timeout), fall back to local so the game still plays
   window.DailyPinCrew = {
     start: function (uid) {
-      var cfg = window.DAILYPIN_FIREBASE;
-      if (!cfg) { var l = LocalService(); return l.init(uid).then(function (id) { return { svc: l, uid: id }; }); }
-      var f = FirebaseService(cfg);
-      return f.init().then(function (id) { return { svc: f, uid: id }; }, function (err) {
+      var cfg = window.DAILYPIN_SUPABASE;
+      if (!cfg || !cfg.url || !cfg.key) { var l = LocalService(); return l.init(uid).then(function (id) { return { svc: l, uid: id }; }); }
+      var f = SupabaseService(cfg);
+      var timeout = new Promise(function (_, no) { setTimeout(function () { no(new Error('timed out')); }, 8000); });
+      return Promise.race([f.init(), timeout]).then(function (id) { return { svc: f, uid: id }; }, function (err) {
         console.warn('Daily Pin: online crews unavailable, playing locally.', err);
         var l = LocalService(); return l.init(uid).then(function (id) { return { svc: l, uid: id, offline: true }; });
       });

@@ -35,7 +35,7 @@ A plain static site with no build step:
 - `assets/app.js`: the game, auto players, the split, the report and your summary
 - `assets/crew.js`: passes crew codes and progress between players
 - `assets/config.js`: the online crew settings (empty until you turn crews on)
-- `firebase/database.rules.json`: security rules for the online database
+- `supabase/setup.sql`: the online database's tables, rules and live updates (run once in Supabase)
 
 Your own progress and stats are saved in the browser.
 
@@ -45,17 +45,17 @@ With `assets/config.js` left empty, the game works fully with auto players, and 
 tabs in the same browser. To try two players on one computer, open the game in one tab, and the same address
 with `?player=2` on the end in another tab, then join one tab's code from the other.
 
-## Turning on crews (about 10 minutes, free)
+## Turning on crews (Supabase, about 10 minutes, free)
 
-1. Go to [console.firebase.google.com](https://console.firebase.google.com), sign in with a Google account, and click **Create a project**. Call it `daily-pin`. You can turn Google Analytics off.
-2. In the project, open **Build → Authentication → Get started**, choose **Anonymous**, switch it on, and save. (Players never sign in; this just gives each phone an id.)
-3. Open **Build → Realtime Database → Create database**. Pick a location near your players (for example `europe-west1`) and start in **locked mode**.
-4. In the database, open the **Rules** tab, replace everything with the contents of `firebase/database.rules.json`, and click **Publish**.
-5. Go to **Project settings** (the gear icon) → **Your apps** → the **</>** (web) button. Register an app called `daily-pin`. You don't need Firebase Hosting.
-6. Firebase shows a `firebaseConfig` block. Copy its values into `assets/config.js` (there's an example there). These values are safe to publish: the rules from step 4 are what protect the data.
-7. Back in **Authentication → Settings → Authorized domains**, add `milkshakebez.github.io`.
+1. At [supabase.com](https://supabase.com), create a new project (any name, e.g. `daily-pin`). Pick a region near your players, such as London. Save the database password somewhere, though the game never needs it.
+2. Open **SQL Editor → New query**, paste in everything from `supabase/setup.sql`, and click **Run**. You should see "Success". (It's safe to run again later.)
+3. Open **Authentication → Sign In / Providers** and switch on **Allow anonymous sign-ins**, then save. Players never sign in; this just gives each phone its own id.
+4. Open **Project Settings → API Keys** (or **Data API**) and copy two things: the **Project URL** (`https://….supabase.co`) and the **publishable key** (`sb_publishable_…`; older projects call it the **anon** key).
+5. Paste them into `assets/config.js`. Both are safe to publish: the rules from step 2 are what protect the data. **Never** use the `service_role` / secret key here.
 
-That's it: crew codes now connect phones anywhere. The free plan is far beyond what a daily puzzle needs.
+That's it: crew codes now connect phones anywhere. If Supabase can't be reached, the game falls back to test mode so nobody is stuck.
+
+What the rules allow: players only write their own rows, only crew members can see a crew, a crew holds three at most, and pin heights are never stored. Free projects pause after a week with no visits; a daily game keeps it awake, and you can resume it from the dashboard.
 
 ## Publishing
 
