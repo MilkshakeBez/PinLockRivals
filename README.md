@@ -1,4 +1,4 @@
-# Daily Pin · Crew heist
+# Daily Lock Pin · Crew heist
 
 A daily lock-picking puzzle you play as a crew of three. Everyone gets the same five-pin lock each day (UK time).
 Tap a pin to set its height (1–4), then turn the key. Each pin reports:
@@ -63,4 +63,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → `main`, folder `/ 
 
 ## Analytics
 
-GoatCounter is ready but switched off. Create a Daily Pin site at goatcounter.com, put its code into the commented-out script at the bottom of `index.html`, and remove the comment markers.
+GoatCounter is ready but switched off. Create a Daily Lock Pin site at goatcounter.com, put its code into the commented-out script at the bottom of `index.html`, and remove the comment markers.

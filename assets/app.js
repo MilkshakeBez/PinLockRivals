@@ -1,4 +1,4 @@
-/* Daily Pin · Crew heist
+/* Daily Lock Pin · Crew heist
    One five-pin lock a day, the same for everyone (worked out from the UK date).
    You play in a crew of three: friends who share a crew code, and auto players in any empty seat.
    Everyone who cracks the lock adds their tier payout to the crew haul; those who cracked split it.
@@ -243,7 +243,7 @@
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
   }
   function shareText(list, sp) {
-    var me = list[0], lines = ['Daily Pin Nº ' + dayNo() + ' · Crew heist'];
+    var me = list[0], lines = ['Daily Lock Pin Nº ' + dayNo() + ' · Crew heist'];
     lines = lines.concat(S.rows.map(function (r) { return r.f.map(function (x) { return EMOJI[x]; }).join(''); }));
     list.forEach(function (s) { lines.push((s.me ? 'Me' : s.name) + ': ' + (s.status === 'won' ? s.turn + '/6 · ' + cap(s.tier) : 'X/6')); });
     lines.push('My cut ' + money(me.status === 'won' ? sp.cut : 0) + ' · crew haul ' + shortMoney(sp.total) + (sp.bonus ? ' (full crew ×1.5)' : ''));
@@ -442,7 +442,7 @@
   $('turn').addEventListener('click', turn);
   $('code-btn').addEventListener('click', function () {
     if (S.crew !== profile.myCode) return leave();
-    shareOrCopy('Join my Daily Pin crew: ' + profile.myCode + ' · ' + SITE, function () { S.copied = true; render(false); setTimeout(function () { S.copied = false; render(false); }, 2000); });
+    shareOrCopy('Join my Daily Lock Pin crew: ' + profile.myCode + ' · ' + SITE, function () { S.copied = true; render(false); setTimeout(function () { S.copied = false; render(false); }, 2000); });
   });
   $('join-form').addEventListener('submit', function (e) { e.preventDefault(); join($('join-input').value); });
   $('name-input').addEventListener('change', function (e) { rename(e.target.value); });
