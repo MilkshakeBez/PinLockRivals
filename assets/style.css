@@ -3,7 +3,7 @@
 :root {
   --oat: #E9E5D6; --coffee: #2589D8; --tangerine: #FF783D; --ink: #0F3A61;
   --line: rgba(15, 58, 97, .32);
-  --f-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-display: 'Barlow Condensed', 'Arial Narrow', 'Liberation Sans Narrow', sans-serif;
   --f-body: 'Barlow', system-ui, sans-serif;
   --f-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
@@ -287,4 +287,25 @@ button { font: inherit; }
 
 /* Link to Daily Heist, our other game, at the bottom of the crew report */
 a.btn { text-decoration: none; }
-.xpromo { margin-top: 4px; }
+
+/* Next job card: a split, 75 degree seam. Left (about 20%): Daily Pin's blueprint with NEXT / JOB.
+   Right: Daily Heist's own branding (gold on black, Rajdhani) with its name and the arrow.
+   The seam sits at a fixed 76px along the bottom and leans 28px right, so NEXT / JOB fits on any phone. */
+.nextjob { position: relative; display: block; height: 104px; margin-top: 4px; overflow: hidden; text-decoration: none;
+  box-shadow: 0 0 0 1.5px var(--ink), 0 3px 0 rgba(15, 58, 97, .45); transition: transform .08s, box-shadow .08s; touch-action: manipulation; }
+.nextjob:active { transform: translateY(3px); box-shadow: 0 0 0 1.5px var(--ink); }
+.nextjob:focus-visible { outline: 2px solid var(--tangerine); outline-offset: 3px; }
+.nextjob__home, .nextjob__away, .nextjob__seam { position: absolute; inset: 0; }
+.nextjob__home { background-color: #2589D8; background-image: linear-gradient(rgba(233,229,214,.26) 1px, transparent 1px), linear-gradient(90deg, rgba(233,229,214,.26) 1px, transparent 1px);
+  background-size: 13px 13px; background-position: -1px -1px; }
+.nextjob__away { background: linear-gradient(180deg, #26221b, #12110e); clip-path: polygon(104px 0, 100% 0, 100% 100%, 76px 100%); }
+.nextjob__seam { background: var(--oat); clip-path: polygon(101px 0, 107px 0, 79px 100%, 73px 100%); }
+.nextjob__left { position: absolute; top: 0; bottom: 0; left: 0; width: 100px; padding-left: 14px; display: flex; align-items: center; }
+.nextjob__right > span { min-width: 0; }
+.nextjob__right { position: absolute; top: 0; bottom: 0; right: 0; left: 100px; padding: 0 12px 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 8px; white-space: nowrap; }
+.nextjob__big { display: block; font: 800 30px/28px var(--f-display); letter-spacing: .02em; text-transform: uppercase; color: var(--oat); white-space: nowrap; }
+.nextjob__name { overflow: hidden; text-overflow: ellipsis; font-family: Rajdhani, 'Arial Narrow', 'Liberation Sans Narrow', sans-serif; font-weight: 700; letter-spacing: .04em; color: #F5F1E6; }
+.nextjob__sub { display: block; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; font: 600 16px/20px Rajdhani, 'Arial Narrow', 'Liberation Sans Narrow', sans-serif; color: #D9D2C2; }
+.nextjob__go { flex: 0 0 auto; min-width: 30px; color: #E9C268; }
+/* narrow phones (e.g. iPhone SE): every big word steps down together, so they stay the same size */
+@media (max-width: 380px) { .nextjob__big { font-size: 26px; line-height: 25px; } .nextjob__sub { font-size: 14px; } }

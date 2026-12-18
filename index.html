@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#2589D8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -91,7 +91,13 @@
 <button type="button" class="btn btn--ghost" id="open-summary">See my summary</button>
 <div class="cr-stick"><span class="micro">Same crew tomorrow</span><span class="micro" style="font-weight: 400">Leave in the lobby to change</span></div>
 <div class="next"><span class="micro">Next lock in</span><b id="countdown">--:--:--</b></div>
-<a class="btn btn--ghost xpromo" id="heist-link" href="https://milkshakebez.github.io/dailyheist/?from=dailypin" target="_blank" rel="noopener"><span class="btn__eyebrow">Next job · 5 vaults, rarer answers pay more</span>Play Daily Heist ↗</a>
+<!-- Next job: our blueprint on the left, Daily Heist's own gold and black on the right -->
+<a class="nextjob" id="heist-link" href="https://milkshakebez.github.io/dailyheist/?from=dailypin" target="_blank" rel="noopener" aria-label="Next job: Daily Heist. Five vaults, rare pays more. Opens in a new tab.">
+  <span class="nextjob__home" aria-hidden="true"></span><span class="nextjob__away" aria-hidden="true"></span><span class="nextjob__seam" aria-hidden="true"></span>
+  <span class="nextjob__left" aria-hidden="true"><span class="nextjob__big">Next<br>job</span></span>
+  <span class="nextjob__right" aria-hidden="true"><span><span class="nextjob__big nextjob__name">Daily Heist</span><span class="nextjob__sub">Five vaults. Rare pays more</span></span>
+    <svg class="nextjob__go" width="30" height="24" viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h31M22 3l12 12-12 12"/></svg></span>
+</a>
 </section>
 
 <footer class="foot"><span id="foot-left">DAILY PIN</span><b id="foot-right"></b></footer>
