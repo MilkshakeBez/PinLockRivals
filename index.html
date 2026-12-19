@@ -6,6 +6,8 @@
 <title>Daily Lock Pin · Crew heist</title>
 <meta name="description" content="A new five-pin lock every day. Crack it with your crew, share the haul.">
 <meta name="theme-color" content="#2589D8">
+<!-- The page colour straight away, before the stylesheets arrive, so opening the game never flashes white -->
+<style>html, body { background: #2589D8; }</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@600;700&display=swap">
@@ -46,7 +48,7 @@
 <div class="row-between"><span class="micro">On this heist</span><span class="micro">3 in the crew</span></div>
 <div class="cr-chips" id="chips"></div>
 <p class="note" id="crew-note"></p>
-<label class="namefield"><span class="micro">Your name</span><input id="name-input" type="text" maxlength="14" autocomplete="nickname" spellcheck="false"></label>
+<label class="namefield"><span class="micro">Your name</span><input id="name-input" type="text" maxlength="14" autocomplete="nickname" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label>
 <div class="cr-code"><span class="micro" id="code-label">My Crew Code</span><span class="mono cr-code__v" id="code-value">CREW-····</span><button type="button" class="btn btn--ghost cr-code__btn" id="code-btn">Copy</button></div>
 <form class="joinform" id="join-form" autocomplete="off">
 <label class="sr" for="join-input">Friend’s crew code</label>
@@ -79,6 +81,7 @@
 <section id="report" hidden aria-live="polite">
 <div class="card reg report">
 <span class="micro" id="rep-head">Crew report</span>
+<div class="row-between rep-stick"><span class="micro">Same crew tomorrow</span><span class="micro" style="font-weight: 400">Leave in the lobby to change</span></div>
 <div id="rep-rows"></div>
 <div class="row-between rep-line"><span class="micro" id="rep-math"></span><span class="micro" id="rep-bonus"></span></div>
 <div class="row-between"><span class="stamp" id="rep-stamp">Your cut</span><span class="amt" id="rep-cut">£0</span></div>
@@ -89,7 +92,6 @@
 </div>
 <button type="button" class="btn" id="share"><span class="btn__eyebrow">Crew grid + your cut</span><span id="share-label">Share crew result</span></button>
 <button type="button" class="btn btn--ghost" id="open-summary">See my summary</button>
-<div class="cr-stick"><span class="micro">Same crew tomorrow</span><span class="micro" style="font-weight: 400">Leave in the lobby to change</span></div>
 <div class="next"><span class="micro">Next lock in</span><b id="countdown">--:--:--</b></div>
 <!-- Next job: our blueprint on the left, Daily Heist's own gold and black on the right -->
 <a class="nextjob" id="heist-link" href="https://milkshakebez.github.io/dailyheist/?from=dailypin" target="_blank" rel="noopener" aria-label="Next job: Daily Heist. Five vaults, rarer answers pay more. Opens in a new tab.">
@@ -112,6 +114,7 @@
 <span class="sec">Cracked on turn</span>
 <div class="dist" id="dist"></div>
 <div class="haul"><div><span class="micro">Total haul</span><span class="micro" id="haul-sub"></span></div><b id="haul-total">£0</b></div>
+<button type="button" class="btn" id="sum-share"><span class="btn__eyebrow">Crew grid + your cut</span><span id="sum-share-label">Share crew result</span></button>
 <div class="next"><span class="micro">Next lock in</span><b id="countdown2">--:--:--</b></div>
 </div>
 </section>

@@ -254,7 +254,9 @@ button { font: inherit; }
 .sq.is-set { background: var(--tangerine); }
 .sq.is-close { border: 3px solid var(--coffee); }
 .sq.is-wrong { border-style: dashed; }
-.cr-stick { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border: 1.5px dashed var(--ink); background: var(--oat); }
+/* "Same crew tomorrow / Leave in the lobby to change": now a quiet line at the top of the crew report card,
+   instead of its own box in the middle of the scroll */
+.rep-stick { flex-direction: column; align-items: flex-start; gap: 3px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
 
 /* summary: clipboard sheet */
 .sum { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 420px; max-height: calc(100dvh - 40px); z-index: 50; display: flex; flex-direction: column; background-color: var(--oat);
@@ -314,3 +316,14 @@ a.btn { text-decoration: none; }
 .nextjob__go { width: calc(var(--nj-big, 24px) * 1.07); min-width: 0; }
 .nextjob.is-oneline .nextjob__name br { display: none; } /* wide enough: DAILY HEIST on one line */
 
+
+/* Crew report: the Next job card stays pinned to the bottom of the screen while the report scrolls, clear of
+   the iPhone home bar, on a strip of the page's own blue so the report scrolls cleanly underneath.
+   Very short phones (under 600px of screen) skip this, so the card never covers the share button. */
+@media (min-height: 600px) {
+  #report .nextjob { position: sticky; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 5;
+    box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 14px var(--coffee), 0 24px 0 14px var(--coffee); }
+  #report .nextjob:active { box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 14px var(--coffee), 0 24px 0 14px var(--coffee); }
+}
+/* My summary: the share button sits inside the sheet */
+#sum-share { flex-shrink: 0; }

@@ -236,6 +236,9 @@
     if (!name || name === profile.name) { $('name-input').value = profile.name; return; }
     profile.name = name; saveProfile();
     if (S.svc) S.svc.rename(S.crew, S.uid, name);
+    // a quiet confirmation, so nobody wonders whether they had to press Return
+    setMsg('Name saved ✓');
+    setTimeout(function () { if (S.msg === 'Name saved ✓') setMsg(''); }, 2000);
   }
   function setMsg(m) { S.msg = m; render(false); }
   function shareOrCopy(text, done) {
@@ -411,6 +414,7 @@
     $('haul-total').textContent = shortMoney(stats.haul);
     $('haul-sub').textContent = stats.cracked + (stats.cracked === 1 ? ' lock cracked' : ' locks cracked');
     $('countdown2').textContent = untilMidnight();
+    $('sum-share-label').textContent = S.copied ? 'Copied ✓' : 'Share crew result';
   }
   function distRow(label, v, mx, today, fail) {
     return '<div class="dist__row"><span class="dist__l">' + label + '</span><div class="dist__track"><div class="dist__bar' + (fail ? ' is-fail' : '') + (today ? ' is-today' : '') + '" style="width:' + Math.max(8, v / mx * 100) + '%">' + v + '</div></div></div>';
@@ -446,10 +450,14 @@
   });
   $('join-form').addEventListener('submit', function (e) { e.preventDefault(); join($('join-input').value); });
   $('name-input').addEventListener('change', function (e) { rename(e.target.value); });
-  $('share').addEventListener('click', function () {
+  // Done on the keyboard closes it (the name saves as the box loses focus), so Break the lock is back in view
+  $('name-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } });
+  function shareResult() {
     var list = seats();
     shareOrCopy(shareText(list, split(list)), function () { S.copied = true; render(false); setTimeout(function () { S.copied = false; render(false); }, 2000); });
-  });
+  }
+  $('share').addEventListener('click', shareResult);
+  $('sum-share').addEventListener('click', shareResult);   // the same share, from inside My summary
   $('open-summary').addEventListener('click', function () { $('summary').hidden = false; renderSummary(); $('close-summary').focus(); });
   $('close-summary').addEventListener('click', function () { $('summary').hidden = true; $('open-summary').focus(); });
   setInterval(function () {

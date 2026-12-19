@@ -47,10 +47,39 @@
     card.style.setProperty("--nj-big", s + "px");
     card.style.setProperty("--nj-sub", Math.max(12, Math.round(s * 0.57)) + "px");
   }
+  // "Played today ✓": both games live on milkshakebez.github.io, so they can see each other's saved progress.
+  // Once today's Daily Heist is finished on this phone (all five vaults), the card says so instead of
+  // "Five vaults", so players aren't sent round in a loop between two finished games. It still opens Daily Heist.
+  function ukToday() {
+    var p = {};
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", day: "2-digit", month: "2-digit", year: "numeric" })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return p.day + "/" + p.month + "/" + p.year;   // Daily Heist saves its date as DD/MM/YYYY
+  }
+  function heistDoneToday() {
+    try {
+      var s = JSON.parse(localStorage.getItem("dh-today") || "null");
+      return !!(s && s.date === ukToday() && (s.results || []).length >= 5);
+    } catch (e) { return false; }
+  }
+  function markPlayed(card) {
+    var done = heistDoneToday(), sub = card.querySelector("." + P + "sub");
+    if (card.__done === done) return false;
+    card.__done = done;
+    card.classList.toggle("is-played", done);
+    sub.textContent = done ? "Played today ✓" : "Five vaults";
+    card.setAttribute("aria-label", "Next job: Daily Heist. " + (done ? "You’ve played today." : "Five vaults, rarer answers pay more.") + " Opens in a new tab.");
+    return true;
+  }
   function start() {
     var card = document.querySelector("." + P.slice(0, -2));
     if (!card) return;
     var again = function () { fit(card); };
+    markPlayed(card);
+    // finishing Daily Heist in another tab, or coming back to this one, updates the card
+    var recheck = function () { if (markPlayed(card)) again(); };
+    window.addEventListener("storage", recheck);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) recheck(); });
     if (window.ResizeObserver) new ResizeObserver(again).observe(card); else window.addEventListener("resize", again);
     again();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
