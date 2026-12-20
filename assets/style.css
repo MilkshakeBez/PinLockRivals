@@ -327,3 +327,86 @@ a.btn { text-decoration: none; }
 }
 /* My summary: the share button sits inside the sheet */
 #sum-share { flex-shrink: 0; }
+
+/* ================= Rival race (1 vs 1, 60 seconds) ================= */
+.hud__r { display: inline-flex; align-items: center; gap: 8px; }
+.hud__help { -webkit-appearance: none; appearance: none; cursor: pointer; width: 22px; height: 22px; margin-right: -6px; padding: 0; border: 1.5px solid var(--ink); background: var(--ink); color: var(--oat); font: 700 13px/1 var(--f-mono); display: grid; place-items: center; touch-action: manipulation; }
+.hud__help:focus-visible { outline: 2px solid var(--tangerine); outline-offset: 2px; }
+
+/* lobby: you vs your rival */
+.cr-chips { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+.cr-vs { font: 800 16px/1 var(--f-display); letter-spacing: .08em; text-transform: uppercase; }
+.cr-chip { flex-wrap: wrap; row-gap: 3px; }
+.cr-chip__s { flex-basis: 100%; padding-left: 19px; font: 500 9px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.cr-chip.is-on .cr-chip__s::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 4px; background: var(--tangerine); box-shadow: 0 0 0 1px var(--ink); vertical-align: 0; }
+.cr-chip.is-off { border-style: dashed; }
+.btn.is-waiting { background: var(--oat); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.btn.is-waiting .btn__eyebrow { color: var(--ink); }
+.linkbtn { -webkit-appearance: none; appearance: none; cursor: pointer; align-self: center; border: 0; background: var(--oat); color: var(--ink); padding: 6px 12px; box-shadow: 0 0 0 1.5px var(--ink); font: 700 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; }
+
+/* the race strip: two players */
+.cr-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cr-pin { width: 16px; height: 16px; }
+.cr-line .micro { font-size: 10px; line-height: 12px; }
+.cr-grids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* the 60 second clock */
+.clock { background: var(--oat); box-shadow: 0 0 0 1.5px var(--ink); padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 7px; }
+.clock__row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.clock__t { font: 700 28px/1 var(--f-mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.clock__bar { height: 8px; border: 1.5px solid var(--ink); background: var(--oat); overflow: hidden; }
+.clock__bar i { display: block; height: 100%; background: var(--coffee); transform-origin: 0 50%; transition: transform .1s linear; }
+.clock.is-hot { background: var(--tangerine); }
+.clock.is-hot .clock__bar i { background: var(--ink); }
+.clock.is-hot .clock__t { animation: hot .5s steps(2, end) infinite; }
+@keyframes hot { 50% { opacity: .45; } }
+.clock.is-paused .clock__t { opacity: .5; }
+
+/* 3-2-1 */
+.go { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px; background: var(--ink); color: var(--oat); box-shadow: 0 0 0 1.5px var(--ink); }
+.go .micro { color: var(--oat); }
+.go__n { font: 800 64px/1 var(--f-display); color: var(--tangerine); animation: tick 1s ease-out infinite; }
+@keyframes tick { 0% { transform: scale(1.35); opacity: .3; } 30% { transform: none; opacity: 1; } }
+
+/* report: the verdict, rematch, training */
+.rep-verdict { display: grid; place-items: center; padding: 10px 0 6px; }
+.rep-verdict .stamp { transform: rotate(-4deg); animation: snap .2s cubic-bezier(.2, 0, .1, 1) both; }
+.rematch, .training-done { display: flex; flex-direction: column; gap: 9px; border-top: 6px solid var(--tangerine); }
+.training-done .body { font-size: 15px; line-height: 21px; }
+
+/* how to play sheet */
+.htp__body { gap: 14px; }
+.htp__step { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); }
+.htp__n { width: 28px; height: 28px; display: grid; place-items: center; background: var(--ink); color: var(--oat); font: 700 14px/1 var(--f-mono); }
+.htp__step h3 { margin: 3px 0 4px; font: 800 20px/1 var(--f-display); letter-spacing: .04em; text-transform: uppercase; }
+.htp__step p { margin: 0 0 8px; font: 400 15px/21px var(--f-body); }
+.htp__step p:last-child { margin-bottom: 0; }
+.htp__ex { display: grid; grid-template-columns: repeat(5, 40px); gap: 6px; }
+.htp__ex .pt-cell { height: 36px; font-size: 16px; }
+.htp__key { display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: center; margin-bottom: 8px; }
+.htp__key .pt-cell { height: 36px; font-size: 16px; }
+.htp__key p { margin: 0; }
+
+/* coach cards: the first game */
+.coach-dim { position: fixed; inset: 0; z-index: 60; background: rgba(15, 58, 97, .62); }
+.coach-on { position: relative; z-index: 61; box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 4px var(--tangerine), 0 0 0 5.5px var(--ink) !important; }
+.coach { position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 70; width: calc(100% - 24px); max-width: 396px; padding: 12px 14px 14px;
+  display: flex; flex-direction: column; gap: 6px; background: var(--oat); box-shadow: 0 0 0 1.5px var(--ink), 0 0 0 5px var(--tangerine), 0 0 0 6.5px var(--ink); animation: coach-in .22s cubic-bezier(.2, .7, .3, 1) both; }
+.coach.is-top { bottom: auto; top: max(12px, env(safe-area-inset-top)); }
+@keyframes coach-in { from { opacity: 0; transform: translate(-50%, 14px); } }
+.coach__paused { background: var(--ink); color: var(--oat); padding: 2px 5px; }
+.coach__h { margin: 2px 0 0; font: 800 24px/1 var(--f-display); letter-spacing: .03em; text-transform: uppercase; }
+.coach__p { margin: 0; font: 400 16px/22px var(--f-body); }
+.coach .btn { margin-top: 4px; }
+.hl { padding: 0 4px; font-weight: 700; }
+.hl--set { background: var(--tangerine); box-shadow: 0 0 0 1.5px var(--ink); }
+.hl--close { box-shadow: inset 0 0 0 2.5px var(--coffee); }
+.hl--wrong { outline: 1.5px dashed var(--ink); outline-offset: -1.5px; }
+.hud > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.hud__r { flex: none; max-width: 60%; }
+#hud-right-k { overflow: hidden; text-overflow: ellipsis; }
+.report .amt { font-size: 26px; }
+.strip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.strip .status { flex: 0 1 auto; }
+@media (max-width: 359px) { .rep-verdict .stamp--lg { font-size: 20px; } }
+.cr-row__n { white-space: normal; overflow-wrap: anywhere; line-height: 1.05; }
