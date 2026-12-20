@@ -16,7 +16,7 @@
   var PAY = { kingpin: 1000000, elite: 700000, specialist: 350000, rookie: 100000 };
   var LETTER = { kingpin: 'K', elite: 'E', specialist: 'S', rookie: 'R' };
   var EMOJI = { set: '🟧', close: '🟦', wrong: '⬜' };
-  var SITE = 'milkshakebez.github.io/dailypin';
+  var SITE = 'milkshakebez.github.io/PinLockRivals';
   var AUTO_NAMES = ['Lockjaw', 'Nightjar', 'Deadbolt', 'Ratchet', 'Shim', 'Skeleton', 'Tension', 'Warden', 'Cylinder', 'Driver', 'Latch', 'Bramah'];
   var PLAYER_NAMES = ['Magpie', 'Otter', 'Fox', 'Heron', 'Stoat', 'Raven', 'Badger', 'Lynx', 'Kestrel', 'Marten'];
 

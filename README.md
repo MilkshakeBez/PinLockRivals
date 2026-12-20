@@ -70,6 +70,9 @@ What the rules allow: players only write their own rows, only the two players in
 
 ## Publishing
 
+The game lives at **https://milkshakebez.github.io/PinLockRivals/** (the repo was renamed from `dailypin` on 20/12/2026; saved progress still uses `dailypin:` keys on purpose, so nobody loses their streak).
+
+
 GitHub Pages: Settings → Pages → Deploy from a branch → `main`, folder `/ (root)`.
 
 ## Analytics
