@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Daily Lock Pin · Crew heist</title>
-<meta name="description" content="A new five-pin lock every day. Crack it with your crew, share the haul.">
+<title>Daily Lock Pin · Rival race</title>
+<meta name="description" content="A new five-pin lock every day. Race a rival: five attempts, sixty seconds, first to crack it wins.">
 <meta name="theme-color" content="#2589D8">
 <!-- The page colour straight away, before the stylesheets arrive, so opening the game never flashes white -->
 <style>html, body { background: #2589D8; }</style>
@@ -17,19 +17,26 @@
 <main class="table">
 <div class="sheet" id="sheet">
 <div class="col">
-<header class="hud"><span id="hud-left">Nº ··· · ··/··/····</span><span id="hud-right-k">Crew<b id="hud-right">…</b></span></header>
+<header class="hud"><span id="hud-left">Nº ··· · ··/··/····</span><span class="hud__r"><span id="hud-right-k">Rival<b id="hud-right">…</b></span><button type="button" class="hud__help" id="help-btn" aria-label="How to play">?</button></span></header>
 
-<!-- crew strip: who you are on the heist with (play and waiting) -->
-<section class="cr-wrap reg" id="crew-strip" hidden aria-label="Your crew">
+<!-- live race: you against your rival -->
+<section class="cr-wrap reg" id="crew-strip" hidden aria-label="The race">
 <div class="cr-strip" id="crew-cols"></div>
 <div class="cr-feed" id="crew-feed" hidden><span class="dot" aria-hidden="true"></span><span id="crew-feed-text"></span></div>
+</section>
+
+<!-- the 60 second clock -->
+<section class="clock reg" id="clock" hidden aria-label="Time left">
+<div class="clock__row"><span class="micro" id="clock-cap">Time left · 5 attempts</span><b class="clock__t" id="clock-t" role="timer">1:00</b></div>
+<div class="clock__bar"><i id="clock-fill"></i></div>
 </section>
 
 <!-- lobby title -->
 <section class="card reg intro" id="intro">
 <div class="intro__text">
-<span class="micro">Today’s lock · 5 pins · 6 turns each</span>
-<h1 class="display">Pin Tumbler</h1>
+<span class="micro" id="intro-k">Today’s lock · 5 pins · 5 attempts · 60 seconds</span>
+<h1 class="display" id="intro-h">Pin Tumbler</h1>
+<p class="note" id="intro-note" hidden></p>
 </div>
 <span class="tbw pt-tb tb--idle" id="tumbler" aria-hidden="true"><svg class="tb" viewBox="0 0 30 34" aria-hidden="true"><g class="tb__all"><path class="tb__crown" d="M8 7 L9.5 1.5 L12.8 4.8 L15 0.8 L17.2 4.8 L20.5 1.5 L22 7 Z"></path><path class="tb__line tb__spring" d="M15 6.5 L15 5.4 L12.6 4.4 L17.4 3.4 L12.6 2.4 L15 1.2"></path><circle class="tb__fill" cx="15" cy="13.5" r="7"></circle><circle class="tb__eye" cx="15" cy="13.5" r="2.4"></circle><path class="tb__fill" d="M12 20 L18 20 L21.5 32.5 L8.5 32.5 Z"></path><path class="tb__line" d="M11.2 26 L14.2 26 M15.8 29.2 L19.6 29.2"></path></g></svg></span>
 </section>
@@ -43,24 +50,29 @@
 <div class="strip strip--foot"><span class="status" id="status"><span class="dot" aria-hidden="true"></span><span id="status-text">Ready when you are</span></span><span class="micro" id="dwg">DWG</span></div>
 </section>
 
-<!-- lobby: who's on the heist, crew codes -->
+<!-- lobby: your rival and the codes -->
 <section class="card reg crew-card" id="crew-card">
-<div class="row-between"><span class="micro">On this heist</span><span class="micro">3 in the crew</span></div>
+<div class="row-between"><span class="micro">Today’s race</span><span class="micro">1 vs 1 · first to crack it wins</span></div>
 <div class="cr-chips" id="chips"></div>
 <p class="note" id="crew-note"></p>
 <label class="namefield"><span class="micro">Your name</span><input id="name-input" type="text" maxlength="14" autocomplete="nickname" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label>
-<div class="cr-code"><span class="micro" id="code-label">My Crew Code</span><span class="mono cr-code__v" id="code-value">CREW-····</span><button type="button" class="btn btn--ghost cr-code__btn" id="code-btn">Copy</button></div>
+<div class="cr-code"><span class="micro" id="code-label">My Rival Code</span><span class="mono cr-code__v" id="code-value">····</span><button type="button" class="btn btn--ghost cr-code__btn" id="code-btn">Copy</button></div>
 <form class="joinform" id="join-form" autocomplete="off">
-<label class="sr" for="join-input">Friend’s crew code</label>
-<div class="input"><input id="join-input" type="text" placeholder="Friend’s code" autocapitalize="characters" spellcheck="false" maxlength="9"><button type="submit" class="key">Join</button></div>
+<label class="sr" for="join-input">Rival’s code</label>
+<div class="input"><input id="join-input" type="text" placeholder="Rival’s code" autocapitalize="characters" spellcheck="false" maxlength="9"><button type="submit" class="key">Join</button></div>
 </form>
 <p class="msg" id="crew-msg" hidden></p>
 </section>
-<button type="button" class="btn btn--big" id="break"><span class="btn__eyebrow">Crack it together · share the haul</span>Break the lock</button>
+<button type="button" class="btn btn--big" id="break"><span class="btn__eyebrow" id="break-eyebrow">Race a bot · first to crack it wins</span><span id="break-label">Break the lock</span></button>
+<button type="button" class="btn btn--ghost" id="alt-btn" hidden>Race a bot instead</button>
+<button type="button" class="linkbtn" id="htp-link">How to play</button>
 
-<!-- play: your turns -->
-<section class="card reg log" id="log" hidden aria-label="Your turns">
-<div class="log__head"><span class="micro">Your turns</span><span class="micro" id="log-hint">Crew can’t see your heights</span></div>
+<!-- 3-2-1 -->
+<div class="go" id="go" hidden aria-live="assertive"><span class="go__n" id="go-n">3</span><span class="micro" id="go-cap">Get ready</span></div>
+
+<!-- play: your attempts -->
+<section class="card reg log" id="log" hidden aria-label="Your attempts">
+<div class="log__head"><span class="micro">Your attempts</span><span class="micro" id="log-hint">Heights stay hidden</span></div>
 <div id="rows"></div>
 <div class="legend" id="legend">
 <span><i class="sw sw--set"></i><span class="micro">Set</span></span>
@@ -68,31 +80,40 @@
 <span><i class="sw sw--wrong"></i><span class="micro">Two or more off</span></span>
 </div>
 </section>
-<button type="button" class="btn" id="turn" hidden><span class="btn__eyebrow" id="turn-eyebrow">Turn 1 of 6</span>Turn the key</button>
+<button type="button" class="btn" id="turn" hidden><span class="btn__eyebrow" id="turn-eyebrow">Attempt 1 of 5</span>Turn the key</button>
 
-<!-- waiting on the crew -->
+<!-- waiting on the rival -->
 <section class="card reg" id="waiting" hidden aria-live="polite">
-<div class="row-between"><span class="micro" id="wait-head">Split forecast</span><span class="micro" id="wait-haul"></span></div>
-<div id="forecast"></div>
-<p class="note">Your crack is banked. The split settles when the whole crew is done.</p>
+<div class="row-between"><span class="micro" id="wait-head">Waiting on your rival</span><span class="micro" id="wait-t"></span></div>
+<p class="note" id="wait-note"></p>
 </section>
 
-<!-- crew report -->
+<!-- race report -->
 <section id="report" hidden aria-live="polite">
 <div class="card reg report">
-<span class="micro" id="rep-head">Crew report</span>
-<div class="row-between rep-stick"><span class="micro">Same crew tomorrow</span><span class="micro" style="font-weight: 400">Leave in the lobby to change</span></div>
+<span class="micro" id="rep-head">Race report</span>
+<div class="rep-verdict"><span class="stamp stamp--lg" id="rep-verdict">You win</span></div>
 <div id="rep-rows"></div>
 <div class="row-between rep-line"><span class="micro" id="rep-math"></span><span class="micro" id="rep-bonus"></span></div>
-<div class="row-between"><span class="stamp" id="rep-stamp">Your cut</span><span class="amt" id="rep-cut">£0</span></div>
+<div class="row-between"><span class="stamp" id="rep-stamp">Your take</span><span class="amt" id="rep-cut">£0</span></div>
 </div>
-<div class="card reg">
-<span class="micro">Crew grid · no heights shown</span>
+<div class="card reg rematch" id="rematch" hidden>
+<div class="row-between"><span class="micro">Draw · nobody cracked it</span><span class="micro" id="rematch-left"></span></div>
+<p class="note" id="rematch-note">Vote for a rematch. When you both vote, you get a fresh lock and a new 60 seconds.</p>
+<button type="button" class="btn" id="rematch-btn"><span class="btn__eyebrow" id="rematch-eyebrow">New lock · 60 seconds</span><span id="rematch-label">Vote rematch</span></button>
+</div>
+<div class="card reg training-done" id="train-card" hidden>
+<span class="micro" id="train-k">Training</span>
+<p class="body" id="train-text"></p>
+<button type="button" class="btn" id="train-btn"><span class="btn__eyebrow" id="train-eyebrow">New practice lock</span><span id="train-label">Go again</span></button>
+</div>
+<div class="card reg" id="grids-card">
+<span class="micro">Race grid · no heights shown</span>
 <div class="cr-grids" id="rep-grids"></div>
 </div>
-<button type="button" class="btn" id="share"><span class="btn__eyebrow">Crew grid + your cut</span><span id="share-label">Share crew result</span></button>
+<button type="button" class="btn" id="share"><span class="btn__eyebrow">Race grid + times</span><span id="share-label">Share result</span></button>
 <button type="button" class="btn btn--ghost" id="open-summary">See my summary</button>
-<div class="next"><span class="micro">Next lock in</span><b id="countdown">--:--:--</b></div>
+<div class="next" id="next-box"><span class="micro">Next lock in</span><b id="countdown">--:--:--</b></div>
 <!-- Next job: our blueprint on the left, Daily Heist's own gold and black on the right -->
 <a class="nextjob" id="heist-link" href="https://milkshakebez.github.io/dailyheist/?from=dailypin" target="_blank" rel="noopener" aria-label="Next job: Daily Heist. Five vaults, rarer answers pay more. Opens in a new tab.">
   <span class="nextjob__home" aria-hidden="true"></span><span class="nextjob__away" aria-hidden="true"></span><span class="nextjob__seam" aria-hidden="true"></span>
@@ -110,14 +131,43 @@
 <div class="clip" aria-hidden="true"></div>
 <div class="sum__head"><div><span class="micro">Your record · this device</span><h2 class="h2" id="sum-title">My summary</h2></div><button type="button" class="x" id="close-summary" aria-label="Close summary"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 L14 14 M14 2 L2 14" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg></button></div>
 <div class="sum__body">
-<div class="stats"><div><b id="st-played">0</b><span class="micro">Played</span></div><div><b id="st-rate">–</b><span class="micro">Cracked</span></div><div><b id="st-streak">0</b><span class="micro">Streak</span></div><div><b id="st-crew">0</b><span class="micro">Crew streak</span></div></div>
-<span class="sec">Cracked on turn</span>
+<div class="stats"><div><b id="st-played">0</b><span class="micro">Races</span></div><div><b id="st-rate">–</b><span class="micro">Won</span></div><div><b id="st-streak">0</b><span class="micro">Win streak</span></div><div><b id="st-crew">0</b><span class="micro">Best</span></div></div>
+<span class="sec">Cracked on attempt</span>
 <div class="dist" id="dist"></div>
 <div class="haul"><div><span class="micro">Total haul</span><span class="micro" id="haul-sub"></span></div><b id="haul-total">£0</b></div>
-<button type="button" class="btn" id="sum-share"><span class="btn__eyebrow">Crew grid + your cut</span><span id="sum-share-label">Share crew result</span></button>
+<button type="button" class="btn" id="sum-share"><span class="btn__eyebrow">Race grid + times</span><span id="sum-share-label">Share result</span></button>
 <div class="next"><span class="micro">Next lock in</span><b id="countdown2">--:--:--</b></div>
 </div>
 </section>
+
+<!-- how to play -->
+<section class="sum htp" id="htp" hidden role="dialog" aria-modal="true" aria-labelledby="htp-title">
+<div class="clip" aria-hidden="true"></div>
+<div class="sum__head"><div><span class="micro">The rules · one minute</span><h2 class="h2" id="htp-title">How to play</h2></div><button type="button" class="x" id="close-htp" aria-label="Close how to play"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 L14 14 M14 2 L2 14" stroke="currentColor" stroke-width="1.6" fill="none"></path></svg></button></div>
+<div class="sum__body htp__body">
+<div class="htp__step"><b class="htp__n">1</b><div><h3>Set the pins</h3><p>The lock has 5 pins. Tap a pin to raise it: 1, 2, 3, 4, then back to 1.</p>
+<div class="htp__ex"><span class="pt-cell is-cur">3</span><span class="pt-cell is-cur">1</span><span class="pt-cell is-cur is-sel">4</span><span class="pt-cell is-cur">2</span><span class="pt-cell is-cur">2</span></div></div></div>
+<div class="htp__step"><b class="htp__n">2</b><div><h3>Turn the key</h3><p>Turning the key tests your guess. Every pin then shows how close it is:</p>
+<div class="htp__key"><span class="pt-cell is-set">3</span><p><b>Orange:</b> the right height. This pin is set.</p></div>
+<div class="htp__key"><span class="pt-cell is-close">2</span><p><b>Blue frame:</b> one away, either up or down.</p></div>
+<div class="htp__key"><span class="pt-cell is-wrong">1</span><p><b>Dashed:</b> two or more away.</p></div>
+<p>Your next attempt starts from your last guess, so you only change what’s wrong.</p></div></div>
+<div class="htp__step"><b class="htp__n">3</b><div><h3>Beat the clock</h3><p>You get <b>5 attempts</b> in <b>60 seconds</b>. The clock starts after the 3-2-1, and when it runs out, the lock stays shut.</p></div></div>
+<div class="htp__step"><b class="htp__n">4</b><div><h3>Watch your rival</h3><p>Your rival’s strip sits at the top. Orange squares show how many pins they’ve set, but never their heights, and they can’t see yours either.</p></div></div>
+<div class="htp__step"><b class="htp__n">5</b><div><h3>First to crack it wins</h3><p>The winner takes the payout: £1M on attempt 1 or 2, £700K on 3, £350K on 4, £100K on 5. If you both run out of time, it’s a draw, and you can both vote for a rematch.</p></div></div>
+<div class="htp__step"><b class="htp__n">6</b><div><h3>Race a friend</h3><p>Share <b>My Rival Code</b>, or type in theirs. When you’re both in the lobby, tap Ready together. No friend around? Race a bot.</p></div></div>
+<button type="button" class="btn" id="htp-ok">Got it</button>
+</div>
+</section>
+
+<!-- coach: How to Play cards during your first game -->
+<div class="coach-dim" id="coach-dim" hidden></div>
+<div class="coach" id="coach" hidden role="dialog" aria-live="polite" aria-labelledby="coach-h">
+<div class="row-between"><span class="micro" id="coach-k">How to play · 1 of 5</span><span class="micro coach__paused">Clock paused</span></div>
+<h3 class="coach__h" id="coach-h"></h3>
+<p class="coach__p" id="coach-p"></p>
+<button type="button" class="btn btn--sm" id="coach-ok">Got it</button>
+</div>
 </div>
 </main>
 <noscript><p class="noscript">Daily Lock Pin needs JavaScript to run.</p></noscript>

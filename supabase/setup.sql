@@ -1,9 +1,11 @@
--- Daily Lock Pin: online crews on Supabase.
+-- Daily Lock Pin: online rival races on Supabase.
 -- Paste all of this into Supabase → SQL Editor → New query, and click Run. Safe to run again.
 --
 -- What it sets up:
---   crew_members  one row per player in a crew (3 at most)
---   crew_days     one row per player per day: turn, pins set, status, tier, feedback (never the pin heights)
+--   crew_members  one row per player in a race room (2 at most: you and your rival)
+--   crew_days     one row per player per race (the day, or the day plus .r1-.r3 for rematches):
+--                 attempts, pins set, status, tier, feedback and timings (never the pin heights)
+-- Who is online and who has tapped Ready uses Realtime presence, so nothing is stored for that.
 -- Rules (row level security):
 --   - players only ever write their own rows
 --   - you can only see a crew you are in
@@ -20,7 +22,7 @@ create table if not exists public.crew_members (
 
 create table if not exists public.crew_days (
   code    text    not null check (code ~ '^CREW-[2-9A-HJKMNP-Z]{4}$'),
-  day     text    not null check (day ~ '^\d{4}-\d{2}-\d{2}$'),
+  day     text    not null check (day ~ '^\d{4}-\d{2}-\d{2}(\.r[1-3])?$'),
   uid     uuid    not null default auth.uid(),
   name    text    not null check (char_length(name) between 1 and 16),
   turn    int     not null default 0 check (turn between 0 and 6),
@@ -31,6 +33,11 @@ create table if not exists public.crew_days (
   updated_at timestamptz not null default now(),
   primary key (code, day, uid)
 );
+
+-- ---------- upgrades for projects set up before rival races (safe to run again) ----------
+-- rematches are stored as the day plus .r1, .r2 or .r3
+alter table public.crew_days drop constraint if exists crew_days_day_check;
+alter table public.crew_days add constraint crew_days_day_check check (day ~ '^\d{4}-\d{2}-\d{2}(\.r[1-3])?$');
 
 -- ---------- helpers (run with owner rights so the rules below don't loop) ----------
 create or replace function public.is_crew_member(c text)
@@ -43,12 +50,12 @@ returns int language sql stable security definer set search_path = public as $$
   select count(*)::int from public.crew_members where code = c;
 $$;
 
--- a crew never goes over 3, even if two people join at the same moment
+-- a race room never goes over 2, even if two people join at the same moment
 create or replace function public.crew_limit()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   perform pg_advisory_xact_lock(hashtext(new.code));
-  if (select count(*) from public.crew_members where code = new.code and uid <> new.uid) >= 3 then
+  if (select count(*) from public.crew_members where code = new.code and uid <> new.uid) >= 2 then
     raise exception 'crew full' using errcode = 'P0001';
   end if;
   return new;

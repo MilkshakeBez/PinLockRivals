@@ -1,30 +1,37 @@
-# Daily Lock Pin · Crew heist
+# Daily Lock Pin · Rival race
 
-A daily lock-picking puzzle you play as a crew of three. Everyone gets the same five-pin lock each day (UK time).
+A daily lock-picking race. Everyone gets the same five-pin lock each day (UK time), and you race one rival, live.
 Tap a pin to set its height (1–4), then turn the key. Each pin reports:
 
 - **Set** (tangerine): right height
 - **One off** (blue frame): one height away
 - **Two or more off** (dashed)
 
-You have 6 turns. Your tier depends on the turn you crack it:
+You get **5 attempts in 60 seconds**. The first to crack it wins the payout for the attempt they cracked it on:
 
-| Cracked on | Tier | Payout into the crew haul |
+| Cracked on | Tier | Payout to the winner |
 |---|---|---|
-| Turn 1–2 | Kingpin | £1,000,000 (Heist Max. Value) |
-| Turn 3 | Elite | £700,000 |
-| Turn 4 | Specialist | £350,000 |
-| Turn 5–6 | Rookie | £100,000 |
-| Not cracked | Locked | £0, and no cut |
+| Attempt 1–2 | Kingpin | £1,000,000 (Heist Max. Value) |
+| Attempt 3 | Elite | £700,000 |
+| Attempt 4 | Specialist | £350,000 |
+| Attempt 5 | Rookie | £100,000 |
 
-## The crew
+The loser gets £0. If you both crack it, the faster time wins (a tie on time goes to fewer attempts).
 
-- Every game is a crew heist. Copy **My Crew Code** to bring friends in, or enter a friend's code to join theirs (3 people at most).
-- Any empty seat fills with an **auto player** when you start. Auto players take a turn each time you do.
-- Everyone who cracks the lock adds their payout to the **crew haul**, and those who cracked split it equally.
-- **Full crew bonus:** if all three crack it, the haul is multiplied by 1.5.
-- You see your crew's progress live (turn, how many pins set, cracked or not) but never their heights.
-- Crews stick: you play with the same crew every day until someone taps **Leave**.
+## The race
+
+- **Live, 1 vs 1:** share **My Rival Code**, or type in your rival's. When you're both in the game, you each tap **Ready**, and a 3-2-1 starts the race on both phones at once.
+- **No rival online?** Race a bot instead. It takes its attempts in real time.
+- **You see your rival live:** their attempt number and how many pins they've set, but never their heights. Once they crack it faster than you can, your race ends.
+- **Draw:** if neither of you cracks it, you can both vote for a rematch: a fresh lock and a new 60 seconds, up to 3 rematches a day.
+- Your rival stays your rival every day until someone taps **Leave**.
+
+## Training and How to Play
+
+- Your first game is always a **training race** on a practice lock against the **Rookie Bot**. Coach cards walk you through it (the clock, your rival, setting pins, turning the key, and what the colours mean), and the clock pauses while a card is up.
+- You go again, on a new practice lock each time, until you beat the bot. Then the daily race unlocks.
+- The **?** button (top right) and **How to play** in the lobby open the rules at any time.
+- Add `?training=1` to the address to replay the training race (handy for testing).
 
 ## How it's built
 
@@ -32,20 +39,24 @@ A plain static site with no build step:
 
 - `index.html`: the page
 - `assets/style.css`: blueprint look (Oat Cream, Coffee Blue, Tangerine, deep ink for text)
-- `assets/app.js`: the game, auto players, the split, the report and your summary
-- `assets/crew.js`: passes crew codes and progress between players
+- `assets/app.js`: the game, the 60-second clock, bots, training and coach cards, the race result and your summary
+- `assets/crew.js`: passes rival codes, Ready taps (live presence) and progress between players
 - `assets/config.js`: the online crew settings (empty until you turn crews on)
 - `supabase/setup.sql`: the online database's tables, rules and live updates (run once in Supabase)
 
 Your own progress and stats are saved in the browser.
 
-## Test mode (before crews are online)
+## Test mode (before online races are on)
 
-With `assets/config.js` left empty, the game works fully with auto players, and crew codes only connect
-tabs in the same browser. To try two players on one computer, open the game in one tab, and the same address
-with `?player=2` on the end in another tab, then join one tab's code from the other.
+With `assets/config.js` left empty, the game works fully against bots, and rival codes only connect
+tabs in the same browser. To try a live race on one computer, open the game in one tab, and the same address
+with `?player=2` on the end in another tab, join one tab's code from the other, then tap Ready in both.
 
-## Turning on crews (Supabase, about 10 minutes, free)
+## Updating Supabase for rival races (once)
+
+If your Supabase project was set up for crews, paste the whole of `supabase/setup.sql` into **SQL Editor → New query** again and click **Run**. It keeps your data, limits each room to two players, and allows rematches. Ready taps use Realtime presence: in **Realtime → Settings**, leave **Allow public access** switched on (the default).
+
+## Turning on online races (Supabase, about 10 minutes, free)
 
 1. At [supabase.com](https://supabase.com), create a new project (any name, e.g. `daily-pin`). Pick a region near your players, such as London. Save the database password somewhere, though the game never needs it.
 2. Open **SQL Editor → New query**, paste in everything from `supabase/setup.sql`, and click **Run**. You should see "Success". (It's safe to run again later.)
@@ -53,9 +64,9 @@ with `?player=2` on the end in another tab, then join one tab's code from the ot
 4. Open **Project Settings → API Keys** (or **Data API**) and copy two things: the **Project URL** (`https://….supabase.co`) and the **publishable key** (`sb_publishable_…`; older projects call it the **anon** key).
 5. Paste them into `assets/config.js`. Both are safe to publish: the rules from step 2 are what protect the data. **Never** use the `service_role` / secret key here.
 
-That's it: crew codes now connect phones anywhere. If Supabase can't be reached, the game falls back to test mode so nobody is stuck.
+That's it: rival codes now connect phones anywhere. If Supabase can't be reached, the game falls back to test mode so nobody is stuck.
 
-What the rules allow: players only write their own rows, only crew members can see a crew, a crew holds three at most, and pin heights are never stored. Free projects pause after a week with no visits; a daily game keeps it awake, and you can resume it from the dashboard.
+What the rules allow: players only write their own rows, only the two players in a room can see it, a room holds two at most, and pin heights are never stored. Free projects pause after a week with no visits; a daily game keeps it awake, and you can resume it from the dashboard.
 
 ## Publishing
 

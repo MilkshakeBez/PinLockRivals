@@ -4,11 +4,13 @@
    - Local, otherwise: crews live in this browser's storage and sync between tabs (for testing).
    What the game sees (the same from both):
      members of a crew:        { uid: { name, joinedAt } }
-     a crew's progress today:  { uid: { name, turn, set, status, tier, f } }   (f = feedback per turn, never heights)
+     a crew's progress today:  { uid: { name, turn, set, status, tier, f } }   (f = [{ f: feedback, t: ms }] per attempt, never heights)
+     who is here right now:    presence(code, uid, cb) -> { set({ name, ready }), stop() }, cb({ uid: { name, ready } })
+   A "crew" is now a room of two rivals. The code format (CREW-XXXX) is unchanged so saved codes keep working.
 */
 (function () {
   'use strict';
-  var MAX = 3;
+  var MAX = 2;
 
   // ---------- local back end ----------
   function LocalService() {
@@ -56,6 +58,32 @@
         var db = read(), c = crew(db, code);
         c.days[day] = c.days[day] || {}; c.days[day][uid] = progress;
         write(db); return Promise.resolve();
+      },
+      // presence between tabs: each tab writes a heartbeat every 2s; anyone silent for 6s has gone
+      presence: function (code, uid, cb) {
+        var PK = 'dailypin:presence:' + code, mine = null, stopped = false;
+        function readP() { try { return JSON.parse(localStorage.getItem(PK) || '{}'); } catch (e) { return {}; } }
+        function beat() {
+          if (stopped || !mine) return;
+          var p = readP(); p[uid] = { name: mine.name, ready: mine.ready || null, at: Date.now() };
+          try { localStorage.setItem(PK, JSON.stringify(p)); } catch (e) {}
+        }
+        function emit() {
+          if (stopped) return;
+          var p = readP(), out = {}, now = Date.now();
+          Object.keys(p).forEach(function (k) { if (now - p[k].at < 6000) out[k] = { name: p[k].name, ready: p[k].ready || null }; });
+          cb(out);
+        }
+        function onStorage(e) { if (e.key === PK) emit(); }
+        window.addEventListener('storage', onStorage);
+        var t1 = setInterval(beat, 2000), t2 = setInterval(emit, 1000);
+        return {
+          set: function (payload) { mine = payload; beat(); emit(); },
+          stop: function () {
+            stopped = true; clearInterval(t1); clearInterval(t2); window.removeEventListener('storage', onStorage);
+            var p = readP(); delete p[uid]; try { localStorage.setItem(PK, JSON.stringify(p)); } catch (e) {}
+          }
+        };
       }
     };
   }
@@ -123,6 +151,21 @@
             cb(out);
           });
         });
+      },
+      // who is in the race room right now, and who has tapped Ready (Supabase Realtime presence, nothing stored)
+      presence: function (code, uid, cb) {
+        var mine = null, joined = false;
+        var ch = sb.channel('race:' + code, { config: { presence: { key: me } } });
+        ch.on('presence', { event: 'sync' }, function () {
+          var st = ch.presenceState(), out = {};
+          Object.keys(st).forEach(function (k) { var last = st[k][st[k].length - 1]; if (last) out[k] = { name: last.name, ready: last.ready || null }; });
+          cb(out);
+        });
+        ch.subscribe(function (status) { if (status === 'SUBSCRIBED') { joined = true; if (mine) ch.track(mine); } });
+        return {
+          set: function (payload) { mine = { name: clip(payload.name), ready: payload.ready || null }; if (joined) ch.track(mine); },
+          stop: function () { try { ch.untrack(); } catch (e) {} sb.removeChannel(ch); }
+        };
       },
       publish: function (code, day, uid, p) {
         return sb.from('crew_days').upsert({
