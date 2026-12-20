@@ -1,4 +1,4 @@
-/* Daily Lock Pin · Rival race
+/* Pin Lock Rivals
    One five-pin lock a day, the same for everyone (worked out from the UK date).
    You race one rival, live: you both tap Ready, a 3-2-1 starts on both phones, and you each get
    5 attempts in 60 seconds. First to crack it wins the payout for the attempt they cracked it on.
@@ -227,7 +227,7 @@
     var n = R.rows.length, last = R.rows[n - 1];
     S.svc.publish(today.crew, roundKey(today.round), S.uid, { name: profile.name, turn: n, set: last ? setCount(last.f) : 0, status: R.status, tier: R.status === 'won' ? LADDER[n] : null,
       f: R.rows.map(function (r) { return { f: r.f, t: r.t }; }) }).catch(function (e) {
-        console.warn('Daily Lock Pin: could not save progress', e);
+        console.warn('Pin Lock Rivals: could not save progress', e);
         if (today.round) S.msg = 'Rematches need the latest database setup (see README)';
       });
   }
@@ -415,7 +415,7 @@
     if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
   }
   function shareText(me, rv, d) {
-    var lines = ['Daily Lock Pin Nº ' + dayNo() + (today.round ? ' · Rematch ' + today.round : '') + ' · Rival race'];
+    var lines = ['Pin Lock Rivals Nº ' + dayNo() + (today.round ? ' · Rematch ' + today.round : '')];
     lines = lines.concat(round().rows.map(function (r) { return r.f.map(function (x) { return EMOJI[x]; }).join(''); }));
     lines.push('Me ' + (me.status === 'won' ? timeText(me.ms) + ' (' + me.att + '/5)' : 'X/5') + ' vs ' + rv.name + ' ' + (rv.status === 'won' ? timeText(rv.ms) + ' (' + rv.att + '/5)' : 'X/5'));
     lines.push(d.res === 'win' ? 'I won ' + money(d.pay) : (d.res === 'lose' ? rv.name + ' won it' : 'Draw'));
@@ -497,7 +497,7 @@
   function renderLobby() {
     var rm = rivalMember(), here = rivalHere();
     $('intro-k').textContent = S.training ? 'Your first race · a practice lock' : 'Today’s lock · 5 pins · 5 attempts · 60 seconds';
-    $('intro-h').textContent = S.training ? 'Training job' : 'Pin Tumbler';
+    $('intro-h').textContent = S.training ? 'Training job' : 'Pin Lock Rivals';
     $('intro-note').hidden = !S.training;
     $('intro-note').textContent = S.training ? 'Beat the Rookie Bot to unlock the daily race. Cards will walk you through the game as you play, and the clock pauses while you read them.' : '';
     $('alt-btn').hidden = true;
@@ -704,7 +704,7 @@
   $('train-btn').addEventListener('click', trainingNext);
   $('code-btn').addEventListener('click', function () {
     if (profile.crew !== profile.myCode) return leave();
-    shareOrCopy('Race me on Daily Lock Pin. My rival code: ' + showCode(profile.myCode) + ' · ' + SITE, function () { S.copied = true; render(false); setTimeout(function () { S.copied = false; render(false); }, 2000); });
+    shareOrCopy('Race me on Pin Lock Rivals. My rival code: ' + showCode(profile.myCode) + ' · ' + SITE, function () { S.copied = true; render(false); setTimeout(function () { S.copied = false; render(false); }, 2000); });
   });
   $('join-form').addEventListener('submit', function (e) { e.preventDefault(); join($('join-input').value); });
   $('name-input').addEventListener('change', function (e) { rename(e.target.value); });

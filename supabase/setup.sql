@@ -1,4 +1,4 @@
--- Daily Lock Pin: online rival races on Supabase.
+-- Pin Lock Rivals: online rival races on Supabase.
 -- Paste all of this into Supabase → SQL Editor → New query, and click Run. Safe to run again.
 --
 -- What it sets up:

@@ -1,4 +1,4 @@
-# Daily Lock Pin · Rival race
+# Pin Lock Rivals
 
 A daily lock-picking race. Everyone gets the same five-pin lock each day (UK time), and you race one rival, live.
 Tap a pin to set its height (1–4), then turn the key. Each pin reports:
@@ -74,4 +74,4 @@ GitHub Pages: Settings → Pages → Deploy from a branch → `main`, folder `/ 
 
 ## Analytics
 
-GoatCounter is ready but switched off. Create a Daily Lock Pin site at goatcounter.com, put its code into the commented-out script at the bottom of `index.html`, and remove the comment markers.
+GoatCounter is ready but switched off. Create a Pin Lock Rivals site at goatcounter.com, put its code into the commented-out script at the bottom of `index.html`, and remove the comment markers.
