@@ -1,4 +1,4 @@
-/* Daily Lock Pin · Pin Tumbler
+/* Pin Lock Rivals · Pin Tumbler
    Palette: Oat Cream #E9E5D6 · Coffee Blue #2589D8 · Tangerine #FF783D, plus deep ink #0F3A61 for text. */
 :root {
   --oat: #E9E5D6; --coffee: #2589D8; --tangerine: #FF783D; --ink: #0F3A61;
@@ -290,7 +290,7 @@ button { font: inherit; }
 /* Link to Daily Heist, our other game, at the bottom of the crew report */
 a.btn { text-decoration: none; }
 
-/* Next job card: a split, 75 degree seam. Left (about 20%): Daily Lock Pin's blueprint with NEXT / JOB.
+/* Next job card: a split, 75 degree seam. Left (about 20%): Pin Lock Rivals' blueprint with NEXT / JOB.
    Right: Daily Heist's own branding (gold on black, Rajdhani) with its name and the arrow.
    The seam sits at a fixed 76px along the bottom and leans 28px right, so NEXT / JOB fits on any phone. */
 .nextjob { container-type: inline-size; position: relative; display: block; height: 104px; margin-top: 4px; overflow: hidden; text-decoration: none;
@@ -410,3 +410,5 @@ a.btn { text-decoration: none; }
 .strip .status { flex: 0 1 auto; }
 @media (max-width: 359px) { .rep-verdict .stamp--lg { font-size: 20px; } }
 .cr-row__n { white-space: normal; overflow-wrap: anywhere; line-height: 1.05; }
+#sel-text { flex: none; }
+#stage-cap { flex: 1 1 auto; }
