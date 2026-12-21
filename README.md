@@ -45,6 +45,7 @@ A plain static site with no build step:
 - `assets/othergames.js`: the "Play other games" button and the Daily Heist / Big Link cards at the end of the race report (shows "Played today ✓" once you have finished one on this phone)
 - `supabase/setup.sql`: the online database's tables, rules and live updates (run once in Supabase)
 - `supabase/players-per-day.sql`: the "unique players per day" chart query for Supabase
+- `supabase/players-per-day-both-games.sql`: the same chart with Pin Lock Rivals and Big Link side by side (they share a project)
 
 Your own progress and stats are saved in the browser.
 
@@ -57,6 +58,10 @@ with `?player=2` on the end in another tab, join one tab's code from the other, 
 ## Updating Supabase for rival races (once)
 
 If your Supabase project was set up for crews, paste the whole of `supabase/setup.sql` into **SQL Editor → New query** again and click **Run**. It keeps your data, limits each room to two players, and allows rematches. Ready taps use Realtime presence: in **Realtime → Settings**, leave **Allow public access** switched on (the default).
+
+## Where the online races live
+
+Since 21/12/2026 Pin Lock Rivals shares its Supabase project with Big Link (the free plan allows two projects, and Daily Heist has the other). The tables don't overlap: Pin Lock Rivals uses `crew_members`, `crew_days` and `plays`; Big Link uses `results`. Running either game's `setup.sql` never touches the other's tables.
 
 ## Turning on online races (Supabase, about 10 minutes, free)
 
