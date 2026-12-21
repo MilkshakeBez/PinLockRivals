@@ -13,7 +13,7 @@
 <style>html, body { background: #2589D8; }</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@600;700&family=Libre+Caslon+Text:wght@700&family=Work+Sans:wght@600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -128,13 +128,16 @@
 <button type="button" class="btn" id="share"><span class="btn__eyebrow">Race grid + times</span><span id="share-label">Share result</span></button>
 <button type="button" class="btn btn--ghost" id="open-summary">See my summary</button>
 <div class="next" id="next-box"><span class="micro">Next lock in</span><b id="countdown">--:--:--</b></div>
-<!-- Next job: our blueprint on the left, Daily Heist's own gold and black on the right -->
-<a class="nextjob" id="heist-link" href="https://milkshakebez.github.io/dailyheist/?from=dailypin" target="_blank" rel="noopener" aria-label="Next job: Daily Heist. Five vaults, rarer answers pay more. Opens in a new tab.">
-  <span class="nextjob__home" aria-hidden="true"></span><span class="nextjob__away" aria-hidden="true"></span><span class="nextjob__seam" aria-hidden="true"></span>
-  <span class="nextjob__left" aria-hidden="true"><span class="nextjob__big">Next<br>job</span></span>
-  <span class="nextjob__right" aria-hidden="true"><span><span class="nextjob__big nextjob__name">Daily<br> Heist</span><span class="nextjob__sub">Five vaults</span></span>
-    <svg class="nextjob__go" width="30" height="24" viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h31M22 3l12 12-12 12"/></svg></span>
-</a>
+<!-- Other games. "Play other games" stays pinned to the bottom of the screen while the report scrolls;
+     tapping it scrolls down to the game cards. Each card wears its own game's branding. -->
+<button type="button" class="og-play" id="play-other" aria-controls="other-games"><span>Play other games</span>
+  <span class="og-play__go" aria-hidden="true"><svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"><path d="M8 2v15M2 11l6 6 6-6"/></svg></span></button>
+<div class="og-cards" id="other-games">
+<a class="og-card og-card--heist" id="heist-link" data-game="heist" href="https://milkshakebez.github.io/dailyheist/?from=dailypin" target="_blank" rel="noopener" aria-label="Daily Heist. Five vaults, rarer answers pay more. Opens in a new tab.">
+  <span><span class="og-card__name">Daily Heist</span><span class="og-card__sub">Five vaults, rarer answers pay more</span></span><span class="og-card__go" aria-hidden="true"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"><path d="M2 8h15M11 2l6 6-6 6"/></svg></span></a>
+<a class="og-card og-card--link" id="link-link" data-game="link" href="https://milkshakebez.github.io/biglink/?from=dailypin" target="_blank" rel="noopener" aria-label="Big Link. Link three words with one. Opens in a new tab.">
+  <span><span class="og-card__name">Big Link</span><span class="og-card__sub">Link three words with one</span></span><span class="og-card__go" aria-hidden="true"><svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"><path d="M2 8h15M11 2l6 6-6 6"/></svg></span></a>
+</div>
 </div>
 </section>
 
@@ -189,7 +192,7 @@
 <script src="assets/config.js"></script>
 <script src="assets/crew.js"></script>
 <script src="assets/app.js"></script>
-<script src="assets/nextjob.js"></script>
+<script src="assets/othergames.js"></script>
 <!-- GoatCounter analytics: add your Pin Lock Rivals site code below, then remove the comment markers.
 <script data-goatcounter="https://YOUR-CODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 -->
