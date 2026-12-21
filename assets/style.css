@@ -412,3 +412,54 @@ a.btn { text-decoration: none; }
 .cr-row__n { white-space: normal; overflow-wrap: anywhere; line-height: 1.05; }
 #sel-text { flex: none; }
 #stage-cap { flex: 1 1 auto; }
+
+/* ================= The race fits on one screen (no scrolling) =================
+   While racing, the page is exactly one screen tall: the lock drawing takes whatever height is left,
+   and the extra strips (feed line, drawing header and footer, page footer) are hidden. */
+body.is-race .table { height: 100dvh; min-height: 0; padding: 6px; overflow: hidden; }
+body.is-race .sheet { display: flex; }
+body.is-race .col { flex: 1; min-height: 0; height: auto; gap: 7px; padding: 8px 10px 8px; overflow: hidden; }
+body.is-race .col > * { flex-shrink: 0; }
+body.is-race .foot, body.is-race #crew-feed, body.is-race .stage .strip { display: none; }
+body.is-race .hud { height: 26px; }
+/* race strip: compact */
+body.is-race .cr-p { padding: 5px 8px; gap: 4px; }
+body.is-race .cr-name { font-size: 14px; }
+body.is-race .cr-name .ckw { width: 12px !important; height: 18px !important; }
+body.is-race .cr-pin { width: 13px; height: 13px; }
+body.is-race .cr-line { min-height: 14px; }
+/* clock: time and bar on one line */
+body.is-race .clock { flex-direction: row; align-items: center; gap: 10px; padding: 6px 10px; }
+body.is-race .clock__row { flex-direction: column; align-items: flex-start; gap: 2px; flex: none; }
+body.is-race .clock__row .micro { font-size: 9px; line-height: 11px; }
+body.is-race .clock__t { font-size: 24px; }
+body.is-race .clock__bar { flex: 1; height: 10px; }
+/* the lock drawing takes the room that's left */
+body.is-race .stage { flex: 1 1 auto; min-height: 96px; }
+body.is-race .sch { inset: 4px; }
+/* attempts: no header, tighter rows */
+body.is-race .log { padding: 8px 10px; gap: 5px; }
+body.is-race .log__head { display: none; }
+body.is-race #rows { gap: 5px; }
+body.is-race .pt-row { grid-template-columns: 40px repeat(5, minmax(0, 1fr)); gap: 5px; }
+body.is-race .pt-cell { height: 30px; }
+body.is-race .pt-cell.is-cur { height: 36px; }
+body.is-race .legend { padding-top: 5px; gap: 4px 12px; }
+body.is-race .sw { width: 13px; height: 13px; }
+body.is-race #turn { min-height: 52px; }
+body.is-race .go { padding: 8px; }
+body.is-race .go__n { font-size: 44px; }
+/* short screens (iPhone SE and phones with big browser bars) */
+@media (max-height: 620px) {
+  body.is-race .col { gap: 5px; padding-top: 6px; }
+  body.is-race .pt-cell { height: 26px; font-size: 13px; }
+  body.is-race .pt-cell.is-cur { height: 32px; }
+  body.is-race #rows, body.is-race .log { gap: 4px; }
+  body.is-race #turn { min-height: 46px; font-size: 19px; }
+  body.is-race .legend { display: none; }
+}
+@media (max-height: 520px) {
+  body.is-race .cr-line { display: none; }
+  body.is-race .pt-cell { height: 24px; }
+  body.is-race .pt-cell.is-cur { height: 30px; }
+}

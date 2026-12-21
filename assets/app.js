@@ -443,6 +443,8 @@
     // which parts show
     $('intro').hidden = !lobby; $('alt-btn').hidden = true; // the lobby shows it when a rival is online
     $('crew-card').hidden = !lobby || S.training; $('break').hidden = !lobby; $('htp-link').hidden = !lobby;
+    // the race (3-2-1, playing, waiting on your rival) fits on one screen with no scrolling
+    document.body.classList.toggle('is-race', go || play || (done && !settled));
     $('crew-strip').hidden = !(go || play || (done && !settled));
     $('clock').hidden = !(go || play || (done && !settled));
     $('go').hidden = !go;
