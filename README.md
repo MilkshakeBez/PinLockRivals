@@ -45,6 +45,7 @@ A plain static site with no build step:
 - `assets/othergames.js`: the "Play other games" button and the Daily Heist / Big Link cards at the end of the race report (shows "Played today ✓" once you have finished one on this phone)
 - `supabase/setup.sql`: the online database's tables, rules and live updates (run once in Supabase)
 - `supabase/players-per-day.sql`: the "unique players per day" chart query for Supabase
+- `supabase/players-per-day-both-games.sql`: the same chart with Pin Lock Rivals and Big Link side by side (they share a project)
 
 Your own progress and stats are saved in the browser.
 
