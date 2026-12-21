@@ -58,6 +58,10 @@ with `?player=2` on the end in another tab, join one tab's code from the other, 
 
 If your Supabase project was set up for crews, paste the whole of `supabase/setup.sql` into **SQL Editor → New query** again and click **Run**. It keeps your data, limits each room to two players, and allows rematches. Ready taps use Realtime presence: in **Realtime → Settings**, leave **Allow public access** switched on (the default).
 
+## Where the online races live
+
+Since 21/12/2026 Pin Lock Rivals shares its Supabase project with Big Link (the free plan allows two projects, and Daily Heist has the other). The tables don't overlap: Pin Lock Rivals uses `crew_members`, `crew_days` and `plays`; Big Link uses `results`. Running either game's `setup.sql` never touches the other's tables.
+
 ## Turning on online races (Supabase, about 10 minutes, free)
 
 1. At [supabase.com](https://supabase.com), create a new project (any name, e.g. `daily-pin`). Pick a region near your players, such as London. Save the database password somewhere, though the game never needs it.

@@ -5,6 +5,8 @@
    publishable (or anon) key here. See README, "Turning on crews". Both are safe to publish:
    the rules in supabase/setup.sql are what protect the data. */
 window.DAILYPIN_SUPABASE = {
-  url: 'https://foxapmjwnfvzjznocagh.supabase.co',   // Pin Lock Rivals' own project (Heist Gaming organisation)
-  key: 'sb_publishable_lmXsr3nz02u0wmwALrkGcg_sNLByFF7'
+  // Shared with Big Link since 21/12/2026 (the free plan allows two projects; Daily Heist has the other).
+  // The two games' tables don't overlap: Pin Lock Rivals uses crew_members, crew_days and plays.
+  url: 'https://qhtokhkysnnsnmrddoxp.supabase.co',
+  key: 'sb_publishable_70BDrqbokj44R9a6h-hwcQ_7vaqdRYI'
 };
