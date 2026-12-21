@@ -176,6 +176,14 @@
     return { res: 'draw', pay: 0 };
   }
 
+  // ---------- counting plays (Supabase "plays" table: who played which race, never the pins) ----------
+  function logPlay(d) {
+    if (!S.svc || !S.svc.logPlay || !today) return;
+    var R = round();
+    S.svc.logPlay({ day: roundKey(S.training ? 0 : today.round), mode: S.training ? 'training' : today.mode, result: d ? d.res : null,
+      attempts: R ? R.rows.length : 0 }).catch(function (e) { console.warn('Pin Lock Rivals: could not count this play', e); });
+  }
+
   // ---------- record (this device) ----------
   function recordResult(d) {
     if (S.training) return;
@@ -265,7 +273,7 @@
     today.round = r;
     today.rounds[r] = { rows: [], status: 'play', clock: { acc: 0, since: now() }, ms: null };
     S.cur = [1, 1, 1, 1, 1]; S.fb = [null, null, null, null, null]; S.sel = -1; S.justTurned = -1; S.decided = null;
-    S.view = 'play'; setReady(null); saveToday(); publish();
+    S.view = 'play'; setReady(null); saveToday(); publish(); logPlay(null);
     if (S.training && !profile.coached) startCoach();
     render(true);
   }
@@ -427,7 +435,7 @@
   function render(rowsChanged) {
     var R = round(), me = meSide(), rv = rivalSide();
     var lobby = S.view === 'lobby', go = S.view === 'go', play = S.view === 'play', done = S.view === 'done';
-    if (done && !S.decided) { S.decided = decide(me, rv); if (S.decided) { recordResult(S.decided); setReady(null); rowsChanged = true; } }
+    if (done && !S.decided) { S.decided = decide(me, rv); if (S.decided) { recordResult(S.decided); logPlay(S.decided); setReady(null); rowsChanged = true; } }
     var d = S.decided, settled = done && !!d;
     var n = R ? R.rows.length : 0, won = me.status === 'won';
     var secret = R ? secretFor(today.round) : DAILY_SECRET;

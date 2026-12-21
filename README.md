@@ -44,6 +44,7 @@ A plain static site with no build step:
 - `assets/config.js`: the online crew settings (empty until you turn crews on)
 - `assets/othergames.js`: the "Play other games" button and the Daily Heist / Big Link cards at the end of the race report (shows "Played today ✓" once you have finished one on this phone)
 - `supabase/setup.sql`: the online database's tables, rules and live updates (run once in Supabase)
+- `supabase/players-per-day.sql`: the "unique players per day" chart query for Supabase
 
 Your own progress and stats are saved in the browser.
 
@@ -79,3 +80,7 @@ GitHub Pages: Settings → Pages → Deploy from a branch → `main`, folder `/ 
 ## Analytics
 
 GoatCounter is ready but switched off. Create a Pin Lock Rivals site at goatcounter.com, put its code into the commented-out script at the bottom of `index.html`, and remove the comment markers.
+
+### Players per day (Supabase)
+
+Every race is counted in the `plays` table when it starts and again when it ends: bot races, live rival races and the training race. Only the day, the kind of race, the result and the number of attempts are saved, never the pin heights. To chart it, paste `supabase/players-per-day.sql` into **SQL Editor** and click **Run**, then switch the results to **Chart**. Before 21/12/2026 only live rival races were saved, so 20/12 and the morning of 21/12 show too few players.
