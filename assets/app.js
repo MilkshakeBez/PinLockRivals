@@ -636,7 +636,7 @@
     } else if (!S.training && d.res === 'draw') {
       $('rep-bonus').textContent = 'No rematches left today';
     }
-    $('share').hidden = S.training; $('open-summary').hidden = S.training; $('next-box').hidden = S.training; $('heist-link').hidden = S.training;
+    $('share').hidden = S.training; $('open-summary').hidden = S.training; $('next-box').hidden = S.training; $('play-other').hidden = S.training; $('other-games').hidden = S.training;
     $('grids-card').hidden = false;
     $('countdown').textContent = untilMidnight();
     $('share-label').textContent = S.copied ? 'Copied ✓' : 'Share result';

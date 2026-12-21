@@ -42,6 +42,7 @@ A plain static site with no build step:
 - `assets/app.js`: the game, the 60-second clock, bots, training and coach cards, the race result and your summary
 - `assets/crew.js`: passes rival codes, Ready taps (live presence) and progress between players
 - `assets/config.js`: the online crew settings (empty until you turn crews on)
+- `assets/othergames.js`: the "Play other games" button and the Daily Heist / Big Link cards at the end of the race report (shows "Played today ✓" once you have finished one on this phone)
 - `supabase/setup.sql`: the online database's tables, rules and live updates (run once in Supabase)
 
 Your own progress and stats are saved in the browser.
