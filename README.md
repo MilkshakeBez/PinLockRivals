@@ -1,7 +1,7 @@
 # Pin Lock Rivals
 
 A daily lock-picking race. Everyone gets the same five-pin lock each day (UK time), and you race one rival, live.
-Tap a pin to set its height (1–4), then turn the key. Each pin reports:
+Tap a pin to set its height (1–6), then turn the key. Each pin reports:
 
 - **Set** (tangerine): right height
 - **One off** (blue frame): one height away

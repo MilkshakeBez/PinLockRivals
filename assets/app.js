@@ -9,7 +9,7 @@
   'use strict';
 
   // ---------- rules ----------
-  var PINS = 5, HEIGHTS = 4, TURNS = 5, LIMIT = 60000, MAX_VALUE = 1000000, REMATCHES = 3;
+  var PINS = 5, HEIGHTS = 6, TURNS = 5, LIMIT = 60000, MAX_VALUE = 1000000, REMATCHES = 3;
   var GRACE = 3000;        // how long to wait for a rival's crack to reach us over the network
   var COUNTDOWN = 3000;    // the 3-2-1
   var LADDER = [null, 'kingpin', 'kingpin', 'elite', 'specialist', 'rookie']; // tier by the attempt you cracked it on
@@ -112,7 +112,7 @@
   function resume(c) { if (c && !c.since) c.since = now(); }
 
   // ---------- bots: a run of timed attempts ----------
-  var ALL = []; (function () { for (var a = 1; a <= 4; a++) for (var b = 1; b <= 4; b++) for (var c = 1; c <= 4; c++) for (var d = 1; d <= 4; d++) for (var e = 1; e <= 4; e++) ALL.push([a, b, c, d, e]); })();
+  var ALL = []; (function () { for (var a = 1; a <= HEIGHTS; a++) for (var b = 1; b <= HEIGHTS; b++) for (var c = 1; c <= HEIGHTS; c++) for (var d = 1; d <= HEIGHTS; d++) for (var e = 1; e <= HEIGHTS; e++) ALL.push([a, b, c, d, e]); })();
   function botRun(id, secret, training) {
     var r = rng(hash(id)), rows = [], won = false, t = 0, cands = ALL.slice();
     var sloppy = training ? 1 : 0.15 + r() * 0.35;
@@ -344,7 +344,7 @@
   var COACH = [
     { el: ['clock'], k: 'The clock', h: '60 seconds, 5 attempts', p: 'You get 5 attempts to open the lock, and 60 seconds for all of them. The clock is paused while these cards are up.' },
     { el: ['crew-strip'], k: 'Your rival', h: 'Keep an eye on them', p: 'This is your rival. Their orange squares show how many pins they’ve set. You never see their heights, and they never see yours.' },
-    { el: ['rows'], k: 'Set the pins', h: 'Tap a pin to raise it', p: 'Each pin goes 1, 2, 3, 4, then back to 1. The lock drawing above moves with it. Tap one now.', wait: 'pin' },
+    { el: ['rows'], k: 'Set the pins', h: 'Tap a pin to raise it', p: 'Each pin goes 1 to 6, then back to 1. The lock drawing above moves with it. Tap one now.', wait: 'pin' },
     { el: ['log', 'turn'], k: 'Test your guess', h: 'Turn the key', p: 'Set the pins how you like, then turn the key to see how close you are.', wait: 'turn' },
     { el: ['log'], k: 'Read the pins', h: 'Orange, blue, dashed', p: '<b class="hl hl--set">Orange</b> = the right height. <b class="hl hl--close">Blue frame</b> = one away, up or down. <b class="hl hl--wrong">Dashed</b> = two or more away. Your next attempt starts from this guess, so change only what’s wrong.', go: 'Start the clock' }
   ];
@@ -458,7 +458,7 @@
     var lock = $('lock'), fresh = lobby || go;
     for (var i = 0; i < PINS; i++) {
       var h = fresh ? 1 : S.cur[i];
-      var top = (!fresh && (S.fb[i] === 'set' || won)) ? 110 : 150 - (h - 1) * 9;
+      var top = (!fresh && (S.fb[i] === 'set' || won)) ? 110 : 150 - (h - 1) * 7; // height 6 still sits just below the shear line
       lock.style.setProperty('--t' + i, top + 'px');
       lock.style.setProperty('--s' + i, ((top - 54) / 96).toFixed(3));
       lock.setAttribute('data-f' + i, fresh ? 'none' : (won ? 'set' : (S.fb[i] || 'none')));
