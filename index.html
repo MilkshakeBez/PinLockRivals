@@ -22,6 +22,8 @@
 <div class="col">
 <header class="hud"><span id="hud-left">Nº ··· · ··/··/····</span><span class="hud__r"><span id="hud-right-k">Rival<b id="hud-right">…</b></span><button type="button" class="hud__help" id="help-btn" aria-label="How to play">?</button></span></header>
 
+<!-- wide screens (iPad, desktop): this side holds the race strip, clock, title and lock; on phones it lays out as one column -->
+<div class="wide-l">
 <!-- live race: you against your rival -->
 <section class="cr-wrap reg" id="crew-strip" hidden aria-label="The race">
 <div class="cr-strip" id="crew-cols"></div>
@@ -53,6 +55,10 @@
 <div class="strip strip--foot"><span class="status" id="status"><span class="dot" aria-hidden="true"></span><span id="status-text">Ready when you are</span></span><span class="micro" id="dwg">DWG</span></div>
 </section>
 
+</div>
+
+<!-- wide screens: this side holds the lobby card, the attempts and the key -->
+<div class="wide-r">
 <!-- lobby: your rival and the codes -->
 <section class="card reg crew-card" id="crew-card">
 <div class="row-between"><span class="micro">Today’s race</span><span class="micro">1 vs 1 · live</span></div>
@@ -91,8 +97,11 @@
 <p class="note" id="wait-note"></p>
 </section>
 
+</div>
+
 <!-- race report -->
 <section id="report" hidden aria-live="polite">
+<div class="rep-l">
 <div class="card reg report">
 <span class="micro" id="rep-head">Race report</span>
 <div class="rep-verdict"><span class="stamp stamp--lg" id="rep-verdict">You win</span></div>
@@ -110,6 +119,8 @@
 <p class="body" id="train-text"></p>
 <button type="button" class="btn" id="train-btn"><span class="btn__eyebrow" id="train-eyebrow">New practice lock</span><span id="train-label">Go again</span></button>
 </div>
+</div>
+<div class="rep-r">
 <div class="card reg" id="grids-card">
 <span class="micro">Race grid · no heights shown</span>
 <div class="cr-grids" id="rep-grids"></div>
@@ -124,6 +135,7 @@
   <span class="nextjob__right" aria-hidden="true"><span><span class="nextjob__big nextjob__name">Daily<br> Heist</span><span class="nextjob__sub">Five vaults</span></span>
     <svg class="nextjob__go" width="30" height="24" viewBox="0 0 38 30" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h31M22 3l12 12-12 12"/></svg></span>
 </a>
+</div>
 </section>
 
 <footer class="foot"><span id="foot-left">PIN LOCK RIVALS</span><b id="foot-right"></b></footer>

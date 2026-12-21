@@ -284,8 +284,8 @@ button { font: inherit; }
 .haul { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1.5px solid var(--ink); background: var(--oat); }
 .haul > div { display: flex; flex-direction: column; gap: 4px; }
 .haul b { font: 700 26px/1 var(--f-mono); }
-.next .micro, #report > .next .micro { color: var(--ink); }
-#report > .next { padding: 10px 12px; background: var(--oat); box-shadow: 0 0 0 1.5px var(--ink); }
+.next .micro, #report .next .micro { color: var(--ink); }
+#report .next { padding: 10px 12px; background: var(--oat); box-shadow: 0 0 0 1.5px var(--ink); }
 
 /* Link to Daily Heist, our other game, at the bottom of the crew report */
 a.btn { text-decoration: none; }
@@ -419,7 +419,7 @@ a.btn { text-decoration: none; }
 body.is-race .table { height: 100dvh; min-height: 0; padding: 6px; overflow: hidden; }
 body.is-race .sheet { display: flex; }
 body.is-race .col { flex: 1; min-height: 0; height: auto; gap: 7px; padding: 8px 10px 8px; overflow: hidden; }
-body.is-race .col > * { flex-shrink: 0; }
+body.is-race .col > *, body.is-race .wide-l > *, body.is-race .wide-r > * { flex-shrink: 0; }
 body.is-race .foot, body.is-race #crew-feed, body.is-race .stage .strip { display: none; }
 body.is-race .hud { height: 26px; }
 /* race strip: compact */
@@ -462,4 +462,128 @@ body.is-race .go__n { font-size: 44px; }
   body.is-race .cr-line { display: none; }
   body.is-race .pt-cell { height: 24px; }
   body.is-race .pt-cell.is-cur { height: 30px; }
+}
+
+/* ================= Big screens: iPad and desktop =================
+   Phones keep the layout above. On a screen at least 740px wide and 540px tall (an iPad, a laptop or desktop;
+   not a phone on its side) everything gets a size bigger. iPads held upright keep one column, just wider.
+   Landscape iPads, laptops and desktops open out into two columns (see the next block):
+   left: the race strip, the clock, the title and the lock; right: the lobby card or your attempts and the key.
+   On phones the column boxes simply step aside. */
+.wide-l, .wide-r, .rep-l, .rep-r { display: contents; }
+
+@media (min-width: 740px) and (min-height: 540px) {
+  .table { padding: 20px; }
+  .sheet { max-width: 640px; }
+  .col { gap: 16px; padding: 28px 26px 0; min-height: calc(100dvh - 40px); }
+  .hud { height: 30px; font-size: 13px; line-height: 30px; padding: 0 12px; }
+  .hud__help { width: 26px; height: 26px; font-size: 15px; }
+  .foot { margin: auto -26px 0; height: 34px; padding: 0 26px; font-size: 11px; }
+
+  /* type a step bigger: there's room */
+  .micro { font-size: 11px; line-height: 15px; }
+  .display { font-size: 46px; line-height: 44px; }
+  .note { font-size: 14px; line-height: 19px; }
+  .intro { padding: 16px 18px; }
+  .intro .tbw { transform: scale(1.4); margin-right: 8px; }
+
+  /* the lock */
+  .stage { flex: 1 1 auto; min-height: 360px; }
+  .sch { inset: 18px 24px; }
+  .strip { height: 34px; padding: 0 14px; }
+  .status { font-size: 12px; }
+
+  /* lobby */
+  .crew-card { gap: 12px; padding: 16px 18px; }
+  .cr-chip { padding: 9px; }
+  .cr-chip__n { font-size: 16px; }
+  .cr-vs { font-size: 20px; }
+  .namefield input { height: 42px; font-size: 17px; }
+  .cr-code__v { font-size: 22px; }
+
+  /* race strip and clock */
+  .cr-p { padding: 10px 12px 9px; gap: 8px; }
+  .cr-name { font-size: 19px; }
+  .cr-pin { width: 20px; height: 20px; }
+  .clock { padding: 10px 14px 12px; }
+  .clock__t { font-size: 34px; }
+
+  /* attempts: bigger pins to tap or click */
+  .log { padding: 16px 18px; gap: 9px; }
+  #rows { gap: 9px; }
+  .pt-row { grid-template-columns: 58px repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .pt-row__l { font-size: 11px; }
+  .pt-cell { height: 40px; font-size: 16px; }
+  .pt-cell.is-cur { height: 52px; font-size: 21px; cursor: pointer; }
+  #turn { min-height: 64px; }
+
+  /* race report */
+  .report { padding: 18px 20px; gap: 10px; }
+  .rep-verdict .stamp--lg { font-size: 30px; }
+  .cr-row__n { font-size: 20px; }
+  .sq { width: 18px; height: 18px; }
+
+  /* summary and how to play open as a card in the middle of the screen, not a sheet from the bottom */
+  .sum { top: 50%; bottom: auto; transform: translate(-50%, -50%); max-width: 520px; max-height: calc(100dvh - 80px);
+    box-shadow: 0 0 0 2px var(--ink), 0 0 0 100vmax rgba(15, 58, 97, .55); animation: pop .2s cubic-bezier(.2, .7, .3, 1) both; }
+  @keyframes pop { from { opacity: 0; transform: translate(-50%, -46%); } }
+  .sum__head { padding: 24px 20px 14px; }
+  .sum__body { padding: 16px 20px 24px; }
+
+  /* coach cards in the first game: a little wider */
+  .coach { max-width: 460px; padding: 16px 18px 18px; }
+
+  /* during the race: still one screen, no scrolling, roomier than on a phone */
+  body.is-race .table { padding: 16px; }
+  body.is-race .col { gap: 14px; padding: 20px 24px; }
+  body.is-race .hud { height: 30px; }
+  body.is-race .stage { min-height: 200px; }
+  body.is-race .sch { inset: 14px 20px; }
+  body.is-race .cr-p { padding: 9px 12px; gap: 7px; }
+  body.is-race .cr-name { font-size: 18px; }
+  body.is-race .cr-name .ckw { width: 14px !important; height: 21px !important; }
+  body.is-race .cr-pin { width: 18px; height: 18px; }
+  body.is-race .cr-line .micro { font-size: 11px; line-height: 13px; }
+  body.is-race .clock { padding: 9px 14px; gap: 14px; }
+  body.is-race .clock__row .micro { font-size: 10px; line-height: 12px; }
+  body.is-race .clock__t { font-size: 32px; }
+  body.is-race .clock__bar { height: 12px; }
+  body.is-race .log { padding: 16px 18px; gap: 9px; }
+  body.is-race .log__head { display: flex; }
+  body.is-race #rows { gap: 9px; }
+  body.is-race .pt-row { grid-template-columns: 58px repeat(5, minmax(0, 1fr)); gap: 8px; }
+  body.is-race .pt-cell { height: 40px; font-size: 16px; }
+  body.is-race .pt-cell.is-cur { height: 52px; font-size: 21px; }
+  body.is-race .legend { display: flex; padding-top: 8px; }
+  body.is-race .sw { width: 15px; height: 15px; }
+  body.is-race #turn { min-height: 64px; font-size: 24px; }
+  body.is-race .go { padding: 22px; }
+  body.is-race .go__n { font-size: 80px; }
+}
+
+/* two columns: landscape iPads, laptops and desktops */
+@media (min-width: 740px) and (min-height: 540px) and (min-aspect-ratio: 1/1) {
+  .sheet { max-width: 1120px; }
+  .col { display: grid; grid-template-columns: minmax(0, 1fr) clamp(330px, 38%, 430px); grid-template-rows: auto 1fr auto; align-items: start; gap: 20px 26px; }
+  .hud, .foot, #report { grid-column: 1 / -1; }
+  .foot { margin: 0 -26px; }
+  .wide-l, .wide-r { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .wide-l { grid-column: 1; align-self: stretch; }
+  .wide-r { grid-column: 2; }
+  body.is-report .wide-l, body.is-report .wide-r { display: none; }
+
+  /* race report: verdict and rematch on the left; grid, share and next job on the right */
+  #report { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+  .rep-l, .rep-r { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  #report .nextjob, #report .nextjob:active { position: relative; bottom: auto; box-shadow: 0 0 0 1.5px var(--ink), 0 3px 0 rgba(15, 58, 97, .45); }
+
+  body.is-race .col { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px 26px; }
+  body.is-race .wide-l { min-height: 0; height: 100%; gap: 12px; }
+}
+/* a short laptop window: keep the race on one screen */
+@media (min-width: 740px) and (min-height: 540px) and (max-height: 700px) {
+  body.is-race .pt-cell { height: 34px; }
+  body.is-race .pt-cell.is-cur { height: 44px; }
+  body.is-race #rows, body.is-race .log { gap: 6px; }
+  body.is-race .log__head { display: none; }
 }
