@@ -397,7 +397,7 @@
     if (code === profile.crew) return setMsg('You’re already in that race room');
     if (!S.svc) return setMsg('Still connecting, try again in a moment');
     S.svc.join(code, S.uid, profile.name).then(function (res) {
-      if (!res.ok) return setMsg((res.reason === 'That crew is full' ? 'That rival already has an opponent' : 'No rival with that code') + (S.online ? '' : '. In test mode, codes only work between tabs on this device'));
+      if (!res.ok) return setMsg((res.reason === 'That crew is full' ? 'That rival already has an opponent' : 'No rival with that code') + (S.online ? '' : '. Live races between phones are switched off for now'));
       S.svc.leave(profile.crew, S.uid);
       profile.crew = code; saveProfile(); $('join-input').value = ''; setMsg(''); setReady(null); watchRoom();
     }, function () { setMsg('Couldn’t reach the game server, try again'); });
@@ -529,7 +529,7 @@
     else if (S.ready === 'r0') note = 'Waiting for ' + rm.name + ' to tap Ready. The race starts on both phones at once.';
     else if (S.here[rm.uid].ready === 'r0') note = rm.name + ' is ready. Tap Ready to start the race.';
     else note = rm.name + ' is here. Tap Ready, and the race starts when you’re both ready.';
-    if (S.svc && !S.online) note += S.offline ? ' Online races couldn’t connect, so codes only work on this device right now.' : ' Test mode: codes only connect tabs on this device (add ?player=2 to the address for a second player).';
+    if (S.svc && !S.online) note += S.offline ? ' Online races couldn’t connect, so codes only work on this device right now.' : ' Live races between phones are switched off for now, so codes only work on this device. Race a bot instead.';
     $('crew-note').textContent = note;
     var ni = $('name-input'); if (document.activeElement !== ni) ni.value = profile.name;
     $('code-label').textContent = own ? 'My Rival Code' : 'Joined room';

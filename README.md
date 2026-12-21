@@ -41,7 +41,7 @@ A plain static site with no build step:
 - `assets/style.css`: blueprint look (Oat Cream, Coffee Blue, Tangerine, deep ink for text)
 - `assets/app.js`: the game, the 60-second clock, bots, training and coach cards, the race result and your summary
 - `assets/crew.js`: passes rival codes, Ready taps (live presence) and progress between players
-- `assets/config.js`: the online crew settings (empty until you turn crews on)
+- `assets/config.js`: the online crew settings (empty: the Supabase project was deleted on 21/12/2026 to make room for Big Link, so live races between phones are off until a project is added back)
 - `assets/othergames.js`: the "Play other games" button and the Daily Heist / Big Link cards at the end of the race report (shows "Played today ✓" once you have finished one on this phone)
 - `supabase/setup.sql`: the online database's tables, rules and live updates (run once in Supabase)
 - `supabase/players-per-day.sql`: the "unique players per day" chart query for Supabase
