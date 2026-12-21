@@ -5,6 +5,8 @@
 --   crew_members  one row per player in a race room (2 at most: you and your rival)
 --   crew_days     one row per player per race (the day, or the day plus .r1-.r3 for rematches):
 --                 attempts, pins set, status, tier, feedback and timings (never the pin heights)
+--   plays         one row per player per race, bot races and training included: the day, the kind of race,
+--                 the result and how many attempts. Used for the "players per day" chart. Never the pin heights.
 -- Who is online and who has tapped Ready uses Realtime presence, so nothing is stored for that.
 -- Rules (row level security):
 --   - players only ever write their own rows
@@ -32,6 +34,16 @@ create table if not exists public.crew_days (
   f       jsonb   not null default '[]'::jsonb check (jsonb_typeof(f) = 'array' and jsonb_array_length(f) <= 6),
   updated_at timestamptz not null default now(),
   primary key (code, day, uid)
+);
+
+create table if not exists public.plays (
+  uid        uuid        not null default auth.uid(),
+  day        text        not null check (day ~ '^\d{4}-\d{2}-\d{2}(\.r[1-3])?$'),
+  mode       text        not null check (mode in ('bot', 'friend', 'training')),
+  result     text                 check (result in ('win', 'lose', 'draw')),
+  attempts   int         not null default 0 check (attempts between 0 and 5),
+  updated_at timestamptz not null default now(),
+  primary key (uid, day, mode)
 );
 
 -- ---------- upgrades for projects set up before rival races (safe to run again) ----------
@@ -71,6 +83,7 @@ grant execute on function public.is_crew_member(text), public.crew_size(text) to
 -- ---------- rules ----------
 alter table public.crew_members enable row level security;
 alter table public.crew_days    enable row level security;
+alter table public.plays        enable row level security;
 
 drop policy if exists "see my crews"       on public.crew_members;
 drop policy if exists "add myself"         on public.crew_members;
@@ -79,6 +92,9 @@ drop policy if exists "leave"              on public.crew_members;
 drop policy if exists "see my crew's days" on public.crew_days;
 drop policy if exists "post my progress"   on public.crew_days;
 drop policy if exists "update my progress" on public.crew_days;
+drop policy if exists "see my plays"       on public.plays;
+drop policy if exists "count my play"      on public.plays;
+drop policy if exists "update my play"     on public.plays;
 
 create policy "see my crews"  on public.crew_members for select to authenticated using (uid = auth.uid() or public.is_crew_member(code));
 create policy "add myself"    on public.crew_members for insert to authenticated with check (uid = auth.uid());
@@ -91,9 +107,15 @@ create policy "post my progress"   on public.crew_days for insert to authenticat
 create policy "update my progress" on public.crew_days for update to authenticated
   using (uid = auth.uid()) with check (uid = auth.uid() and public.is_crew_member(code));
 
-revoke all on public.crew_members, public.crew_days from anon;
+-- players can only add and see their own plays; the chart reads them from the SQL Editor, which sees everything
+create policy "see my plays"   on public.plays for select to authenticated using (uid = auth.uid());
+create policy "count my play"  on public.plays for insert to authenticated with check (uid = auth.uid());
+create policy "update my play" on public.plays for update to authenticated using (uid = auth.uid()) with check (uid = auth.uid());
+
+revoke all on public.crew_members, public.crew_days, public.plays from anon;
 grant select, insert, update, delete on public.crew_members to authenticated;
 grant select, insert, update         on public.crew_days    to authenticated;
+grant select, insert, update         on public.plays        to authenticated;
 
 -- ---------- live updates ----------
 do $$

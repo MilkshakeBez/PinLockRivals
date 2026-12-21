@@ -54,6 +54,7 @@
       watchDay: function (code, day, cb) {
         return watch(function () { var db = read(); cb((db.crews && db.crews[code] && db.crews[code].days && db.crews[code].days[day]) || {}); });
       },
+      logPlay: function () { return Promise.resolve(); }, // play counts only go to Supabase
       publish: function (code, day, uid, progress) {
         var db = read(), c = crew(db, code);
         c.days[day] = c.days[day] || {}; c.days[day][uid] = progress;
@@ -166,6 +167,11 @@
           set: function (payload) { mine = { name: clip(payload.name), ready: payload.ready || null }; if (joined) ch.track(mine); },
           stop: function () { try { ch.untrack(); } catch (e) {} sb.removeChannel(ch); }
         };
+      },
+      // one row per player per race, bot races and training included, for the "players per day" chart
+      logPlay: function (p) {
+        return sb.from('plays').upsert({ uid: me, day: p.day, mode: p.mode, result: p.result || null, attempts: p.attempts || 0, updated_at: new Date().toISOString() },
+          { onConflict: 'uid,day,mode' }).then(fail);
       },
       publish: function (code, day, uid, p) {
         return sb.from('crew_days').upsert({
